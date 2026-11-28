@@ -163,15 +163,23 @@ Fais tes défis dans une copie de ton dossier, par exemple `mon-jeu-defis`. Le t
 programme de la correction, sans les défis : s'ils sont dans `mon-jeu`, certaines consignes ne
 tomberont plus juste.
 
-1. Dessine la tête d'une autre couleur que le reste du corps.
-2. Fais démarrer le serpent avec six cases au lieu de trois.
+1. Dessine la tête d'une autre couleur que le reste du corps. Indice : à la fin de `dessiner`,
+   après la boucle `for`, redessine la tête par-dessus avec
+   `dessinerCase(serpent[0].x, serpent[0].y, "yellow");`.
+2. Fais démarrer le serpent avec six cases au lieu de trois. Indice : ajoute trois objets à la liste
+   `serpent`, après la queue, en diminuant `x` de 1 à chaque fois.
 3. Quand le serpent sort d'un côté de la zone de jeu, fais-le réapparaître du côté opposé.
+   Indice : dans `tour`, juste après le calcul de `tete`, ajoute quatre `if`. Par exemple,
+   `if (tete.x < 0) { tete.x = nbCases - 1; }` ramène à droite une tête sortie à gauche.
 4. Trouve le bug : quand le serpent va vers la droite, appuie très vite sur la flèche du haut puis sur
-   la flèche de gauche. Le serpent fait demi-tour, alors que c'est interdit. Pourquoi ?
+   la flèche de gauche. Le serpent fait demi-tour, alors que c'est interdit. Pourquoi ? Indice :
+   combien de fois le clavier peut-il changer `dx` et `dy` entre deux tours de la boucle de jeu ?
 
 ## La correction
 
 Le dossier `correction` contient le programme tel qu'il doit être à la fin de la journée. Le dossier
 `defis` contient une solution pour les trois premiers défis, et les lignes ajoutées y sont signalées
-par un commentaire `DÉFI`. Le défi 4 se discute avec ton encadrant : cherche d'abord en relisant la
-fonction `tour` et l'écouteur du clavier.
+par un commentaire `DÉFI`. Pour le défi 4, cherche d'abord en relisant la fonction `tour` et
+l'écouteur du clavier, puis parles-en avec ton encadrant. S'il n'est pas là, la réponse est dans
+`defis/defi-4-trouve-le-bug/REPONSE.md`, avec le programme corrigé : ne l'ouvre qu'après avoir
+cherché.

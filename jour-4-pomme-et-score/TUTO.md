@@ -213,11 +213,33 @@ programme de la correction, sans les défis : s'ils sont dans `mon-jeu`, certain
 tomberont plus juste.
 
 1. Empêche la pomme d'apparaître sur le serpent.
-2. Fais accélérer le serpent toutes les 5 pommes. Indice : remplace `const boucle` par `let boucle`,
-   puis arrête la boucle avec `clearInterval` et relance-la avec un `setInterval` plus rapide.
+2. Fais accélérer le serpent toutes les 5 pommes.
 3. Permets de rejouer avec la touche Espace au lieu de recharger la page.
 4. Pour les experts : ajoute des murs au milieu de la zone de jeu, décrits par une liste de cases.
 5. Utilise une deuxième police pour afficher le score en grand.
+
+### Indices
+
+Lis l'indice d'un défi seulement si tu bloques.
+
+**Défi 1.** Écris une fonction `surLeSerpent(x, y)` qui répond `true` si un morceau du serpent occupe
+cette case, sur le modèle de la boucle `for` de `collision`. À la fin de `placerPomme`, si la pomme
+est tombée sur le serpent, appelle de nouveau `placerPomme()` : elle tire une autre case.
+
+**Défi 2.** Remplace `const boucle` par `let boucle`, puis arrête la boucle avec `clearInterval` et
+relance-la avec un `setInterval` plus rapide.
+
+**Défi 3.** Remplace `const boucle` par `let boucle`. Écris une fonction `nouvellePartie` qui remet
+`serpent`, `dx`, `dy`, `pomme`, `score` et son affichage à leur valeur de départ, puis relance
+`boucle = setInterval(tour, 150);`. Appelle-la quand on appuie sur Espace, mais seulement si la
+partie est finie. Une variable `partieFinie`, mise à `true` dans `finDePartie`, te le dira.
+
+**Défi 4.** Range les cases des murs dans une liste `murs`, comme le serpent. Dessine-les dans
+`dessiner`, et ajoute-les aux collisions dans `collision`.
+
+**Défi 5.** Déclare la deuxième police avec un second `@font-face`, puis ajoute dans `style.css` la
+règle `#score { font-family: "VT323", monospace; font-size: 32px; }`. Le `#` vise l'élément dont
+l'`id` est `score`, et `font-size` règle la taille du texte.
 
 ## La correction
 

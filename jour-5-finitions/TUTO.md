@@ -190,9 +190,24 @@ message, si bien qu'elles sont prêtes quand la partie commence.
 
 ### Étape 6 : un jeu qui te ressemble
 
-Il te reste la fin de la matinée pour soigner ton jeu. Choisis deux ou trois défis que tu n'as pas
-encore faits, au jour 3 ou au jour 4. Vérifie aussi ta page : ton prénom dans le titre, tes couleurs,
-et une règle du jeu à jour dans la section « Comment jouer ». Pense à y indiquer la touche Entrée.
+Il te reste la fin de la matinée pour soigner ton jeu. Vérifie d'abord ta page : ton prénom dans le
+titre, tes couleurs, et une règle du jeu à jour dans la section « Comment jouer ». Pense à y
+indiquer la touche Entrée.
+
+Choisis ensuite deux ou trois défis que tu n'as pas encore faits, parmi ceux qui vont avec ton jeu
+d'aujourd'hui :
+
+| Jour | Défis possibles |
+| --- | --- |
+| 3 | Défi 2, le serpent de six cases, et défi 4, le bug du demi-tour |
+| 4 | Les cinq défis : pomme hors du serpent, accélérer, rejouer, murs, deuxième police |
+
+Les défis 1 et 3 du jour 3 ne s'appliquent plus. La tête a maintenant sa propre image, et toucher un
+bord fait perdre.
+
+Les solutions partent du programme de leur jour. Recopie leurs lignes `DÉFI` dans ton jeu, mais là
+où elles appellent `dessinerCase`, qui n'existe plus, dessine avec `ctx.fillStyle` et
+`ctx.fillRect`, comme au jour 2.
 
 ## Le début d'après-midi : la démo
 
@@ -224,7 +239,8 @@ Pour une capture d'écran sous Windows, appuie sur Windows + Maj + S, puis séle
 
 1. Dessine ta propre image pour remplacer la pomme, par exemple une fraise ou une étoile.
 2. Ajoute une note aiguë quand le serpent mange, et une note grave quand il perd.
-3. Reprends un défi des jours précédents que tu n'as pas eu le temps de faire.
+3. Reprends un défi des jours précédents que tu n'as pas eu le temps de faire, parmi ceux de
+   l'étape 6.
 
 ### Aide pour le défi 1 : dessiner une image
 

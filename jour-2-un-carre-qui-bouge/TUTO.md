@@ -244,8 +244,12 @@ programme de la correction, sans les défis : s'ils sont dans `mon-jeu`, certain
 tomberont plus juste.
 
 1. Change la couleur du carré à chaque rebond. Indice : range la couleur dans une variable.
-2. Fais grossir le carré quand tu appuies sur la touche Espace, dont le nom est `" "`.
-3. Ajoute un deuxième carré, d'une autre couleur, qui se déplace tout seul en diagonale.
+2. Fais grossir le carré quand tu appuies sur la touche Espace, dont le nom est `" "`. Indice :
+   remplace `const taille = 20;` par `let taille = 20;`, puisque la taille va changer. Avec `const`,
+   la console affiche une erreur dès que le programme essaie de la modifier.
+3. Ajoute un deuxième carré, d'une autre couleur, qui se déplace tout seul en diagonale. Indice :
+   donne-lui ses propres variables, `x2`, `y2`, `vx2` et `vy2`. Dessine-le dans `dessiner`, puis
+   déplace-le et fais-le rebondir dans `tour`, comme le premier.
 
 ## La correction
 

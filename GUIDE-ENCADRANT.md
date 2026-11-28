@@ -144,7 +144,7 @@ ajoutées y sont signalées par un commentaire `DÉFI`.
 | 1 | À propos de moi, image, survol, dégradé | `jour-1-ma-page/defis/` |
 | 2 | Couleur au rebond, grossir, deuxième carré | `jour-2-un-carre-qui-bouge/defis/` |
 | 3 | Tête colorée, serpent plus long, traverser les murs | `jour-3-le-serpent/defis/` |
-| 3 | Le bug du demi-tour | Ci-dessous |
+| 3 | Le bug du demi-tour | `jour-3-le-serpent/defis/defi-4-trouve-le-bug/`, expliqué ci-dessous |
 | 4 | Pomme hors du serpent, accélérer, rejouer, murs, deuxième police | `jour-4-pomme-et-score/defis/` |
 | 5 | Les sons | `jour-5-finitions/defis/defi-2-sons/` |
 | 5 | Le sprite dessiné avec Piskel | Ci-dessous |

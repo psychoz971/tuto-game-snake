@@ -177,10 +177,14 @@ loin.
    balise `<ul>`, et chaque élément avec `<li>`.
 2. Ajoute une image avec la balise `<img src="...">`. Range le fichier de l'image dans ton dossier
    `mon-jeu`. Tu peux prendre une image du dossier `assets`, qui range les images et les polices,
-   dans les [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage).
+   dans les [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage). L'attribut `src`
+   donne le nom du fichier : `<img src="pomme.png">` affiche l'image `pomme.png`, rangée à côté de
+   `index.html`.
 3. Fais changer la couleur du titre quand la souris passe dessus, avec une règle `h1:hover`.
-4. Remplace la couleur de fond par un dégradé avec `background: linear-gradient(...) fixed;`. Le
-   mot `fixed` étire le dégradé sur toute la fenêtre.
+4. Remplace la couleur de fond par un dégradé. Dans la règle `body`, remplace la ligne
+   `background-color` par `background: linear-gradient(#3b1e5e, #1e1e2e) fixed;`. Le dégradé va de
+   la première couleur, en haut, à la seconde, en bas : choisis les tiennes. Le mot `fixed` étire le
+   dégradé sur toute la fenêtre.
 
 ## La correction
 
