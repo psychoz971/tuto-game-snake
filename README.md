@@ -29,8 +29,8 @@ Il te faut deux logiciels :
 - [Visual Studio Code](https://code.visualstudio.com/), pour écrire le code.
 - Un navigateur, Firefox ou Chrome, pour voir le résultat.
 
-L'extension Live Server de Visual Studio Code est facultative. Elle recharge la page toute seule
-chaque fois que tu enregistres.
+Visual Studio Code s'affiche en anglais. Le tuto écrit donc chaque menu et chaque bouton en gras,
+tel que tu le vois à l'écran : **File**, puis **Open Folder** pour ouvrir un dossier.
 
 ## Récupérer les fichiers du stage
 

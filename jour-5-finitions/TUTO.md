@@ -244,9 +244,20 @@ Pour une capture d'écran sous Windows, appuie sur Windows + Maj + S, puis séle
 
 ### Aide pour le défi 1 : dessiner une image
 
-Le site piskelapp.com permet de dessiner en pixel art dans le navigateur. Choisis une
-image de 20 pixels sur 20, exporte-la en PNG, puis range-la dans ton dossier `assets` sous le nom
-`pomme.png`, à la place de l'ancienne.
+Le site [Piskel](https://www.piskelapp.com/p/create/sprite) permet de dessiner en pixel art dans le
+navigateur, sans créer de compte. Il est en anglais, et une image y fait 32 pixels sur 32 au
+départ. Voici le chemin :
+
+1. Ouvre le lien. L'éditeur s'affiche directement.
+2. Clique sur la deuxième icône de la colonne de droite, **Resize**. Tape 20 dans la
+   première case : la seconde suit seule. Clique sur le bouton **Resize**.
+3. Dessine avec le crayon, en haut de la colonne de gauche.
+4. Clique sur la quatrième icône de la colonne de droite, **Export**. Choisis l'onglet **PNG**, puis
+   clique sur **Download**.
+5. Le fichier arrive dans ton dossier Téléchargements. Renomme-le, puis range-le dans ton dossier
+   `assets` sous le nom `pomme.png`, à la place de l'ancienne.
+
+Une image de 32 pixels déborderait de sa case : vérifie bien le 20 sur 20.
 
 ### Aide pour le défi 2 : fabriquer un son
 
@@ -318,9 +329,11 @@ qui contient `createOscillator` et `undefined` veut dire que `audio` est encore 
 
 Pour aller plus loin, la documentation de référence des développeurs web, MDN, présente ces pièces en
 français : <https://developer.mozilla.org/fr/docs/Web/API/Web_Audio_API>. Elle est écrite pour des
-développeurs confirmés, alors ne t'inquiète pas si tout n'y est pas clair. La page de l'oscillateur,
+développeurs confirmés, alors ne t'inquiète pas si tout n'y est pas clair. Certaines de ses pages
+sont encore en anglais. MDN n'emploie pas les mêmes mots que ce tuto : les pièces y sont des nœuds
+(`AudioNode`), et l'atelier du son un contexte audio. La page de l'oscillateur,
 <https://developer.mozilla.org/fr/docs/Web/API/OscillatorNode>, liste les types de son que tu peux
-essayer.
+essayer, sauf `"custom"`, qui demande un réglage de plus et provoque une erreur.
 
 ## La correction
 

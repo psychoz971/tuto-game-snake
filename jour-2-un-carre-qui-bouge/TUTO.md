@@ -28,12 +28,20 @@ let age = 14;
 console.log(age + 1);
 ```
 
-Enregistre, recharge la page, puis appuie sur **F12** et choisis l'onglet Console. Tu y lis
-« Bonjour ! », puis 15.
+Enregistre, recharge la page, puis appuie sur **F12** et choisis l'onglet Console. Sur certains
+portables, F12 ne répond pas : appuie sur Fn+F12, ou fais un clic droit sur la page, choisis
+Inspecter, puis l'onglet Console. Tu y lis « Bonjour ! », puis 15.
 
 Fais maintenant une faute exprès : remplace `console.log` par `consol.log` sur la première ligne.
 Enregistre et recharge. La console affiche une erreur en rouge, avec à droite le nom du fichier et le
-numéro de la ligne fautive. Corrige la faute avant de continuer.
+numéro de la ligne fautive :
+
+```
+Uncaught ReferenceError: consol is not defined
+```
+
+Les messages d'erreur sont toujours en anglais. Celui-ci veut dire « consol n'existe pas » : le
+navigateur ne connaît aucun `consol`. Corrige la faute avant de continuer.
 
 #### Ce qu'il faut comprendre
 
@@ -42,7 +50,17 @@ Une **variable** est une boîte qui porte un nom et contient une valeur. Le mot 
 la remplacer par une autre.
 
 Quand ton programme ne marche pas, regarde toujours la console en premier. Le message d'erreur te dit
-ce qui ne va pas et à quelle ligne.
+ce qui ne va pas et à quelle ligne. Voici les erreurs que tu rencontreras le plus souvent cette
+semaine. Le début, `Uncaught`, veut seulement dire que l'erreur a arrêté le programme.
+
+| Message | Ce qu'il veut dire | Ce qu'il faut vérifier |
+| --- | --- | --- |
+| `consol is not defined` | Ce nom n'existe pas | L'orthographe et les majuscules du nom |
+| `missing ) after argument list` | Une parenthèse fermante manque | Chaque `(` a sa `)` |
+| `Assignment to constant variable.` | Le programme change une boîte créée avec `const` | Remplacer `const` par `let` |
+| `Cannot read properties of null (reading 'getContext')` | L'élément cherché est introuvable | L'`id` écrit dans `index.html` |
+
+Dans Firefox, les mots changent un peu, mais le nom de la ligne fautive reste affiché à droite.
 
 ## Étape 2 : dessiner dans la zone de jeu
 

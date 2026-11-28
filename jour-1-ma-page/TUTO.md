@@ -19,10 +19,13 @@ as besoin de deux logiciels : Visual Studio Code pour écrire le code, et un nav
 ou Chrome pour voir le résultat.
 
 1. Crée un dossier `mon-jeu` à un endroit facile à retrouver, par exemple sur le bureau.
-2. Ouvre ce dossier dans Visual Studio Code avec le menu Fichier, puis Ouvrir le dossier.
+2. Ouvre ce dossier dans Visual Studio Code avec le menu **File**, puis **Open Folder**. Si une
+   fenêtre demande si tu fais confiance aux auteurs des fichiers, clique sur
+   **Yes, I trust the authors** : c'est toi l'auteur.
 3. Crée trois fichiers vides dans ce dossier : `index.html`, `style.css` et `jeu.js`. Pour chacun,
-   clique sur l'icône Nouveau fichier, à côté du nom du dossier dans la colonne de gauche, puis tape
-   son nom complet avec son extension.
+   passe la souris sur le nom du dossier, dans la colonne de gauche : de petites icônes
+   apparaissent. Clique sur la première, **New File**, puis tape le nom complet du fichier avec son
+   extension.
 
 Ton dossier ressemble alors à ceci :
 
@@ -160,10 +163,14 @@ Les développeurs ne gardent pas des copies de dossiers. Ils utilisent un outil 
 garde l'historique de chaque version. Visual Studio Code sait s'en servir sans que tu aies à taper de
 commande.
 
-1. Clique sur l'icône Contrôle de source, dans la barre de gauche.
-2. Clique sur Initialiser le dépôt. Cette étape ne se fait qu'une fois.
+1. Clique sur l'icône **Source Control**, dans la barre de gauche.
+2. Clique sur **Initialize Repository**. Cette étape ne se fait qu'une fois.
 3. Écris un message qui décrit ton travail, par exemple « Ma page du jour 1 ».
-4. Clique sur Valider. Si Visual Studio Code te demande de tout inclure, réponds oui.
+4. Clique sur **Commit**. Si Visual Studio Code te demande de tout inclure, réponds **Yes**.
+
+Si Visual Studio Code propose **Download Git**, ou affiche une erreur quand tu cliques sur
+**Commit**, git n'est pas prêt sur cet ordinateur. Demande à ton encadrant, ou passe ce bonus : il
+est facultatif.
 
 Chaque soir, tu refais les étapes 3 et 4. Garde quand même ta copie de dossier, elle reste la
 sauvegarde la plus simple.
