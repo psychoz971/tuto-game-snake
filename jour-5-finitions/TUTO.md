@@ -218,12 +218,85 @@ Pour une capture d'écran sous Windows, appuie sur Windows + Maj + S, puis séle
 2. Ajoute une note aiguë quand le serpent mange, et une note grave quand il perd.
 3. Reprends un défi des jours précédents que tu n'as pas eu le temps de faire.
 
-Pour le défi 1, le site piskelapp.com permet de dessiner en pixel art dans le navigateur. Choisis une
+### Aide pour le défi 1 : dessiner une image
+
+Le site piskelapp.com permet de dessiner en pixel art dans le navigateur. Choisis une
 image de 20 pixels sur 20, exporte-la en PNG, puis range-la dans ton dossier `assets` sous le nom
 `pomme.png`, à la place de l'ancienne.
 
-Pour le défi 2, tu n'as besoin d'aucun fichier de son : le navigateur sait fabriquer des notes avec
-`new AudioContext()`.
+### Aide pour le défi 2 : fabriquer un son
+
+Tu n'as besoin d'aucun fichier de son : le navigateur sait fabriquer des notes tout seul.
+
+Un son, c'est de l'air qui vibre. Plus il vibre vite, plus la note est aiguë. Le nombre de vibrations
+par seconde s'appelle la **fréquence**, et elle se mesure en hertz (Hz). Une note à 440 Hz vibre 440
+fois par seconde : c'est le la que donne un diapason.
+
+Pour jouer une note, le navigateur assemble trois pièces, reliées l'une à l'autre comme les câbles
+d'une chaîne hi-fi :
+
+| Pièce | Son rôle |
+| --- | --- |
+| L'oscillateur | Il vibre à la fréquence choisie et produit la note |
+| Le volume | Il règle la force du son |
+| La destination | Ce sont les haut-parleurs ou le casque |
+
+Ces pièces vivent dans un `AudioContext`, l'atelier du son du navigateur. Le navigateur refuse de
+jouer un son tant que le joueur n'a ni appuyé sur une touche, ni cliqué. C'est ce qui empêche une page
+de se mettre à faire du bruit dès qu'on l'ouvre. Tu crées donc cet atelier au moment où le joueur
+appuie sur Entrée.
+
+Juste sous les lignes qui chargent les images, ajoute :
+
+```js
+let audio;
+
+function jouerNote(frequence, duree) {
+  const oscillateur = audio.createOscillator();
+  const volume = audio.createGain();
+  oscillateur.type = "square";
+  oscillateur.frequency.value = frequence;
+  volume.gain.value = 0.1;
+  oscillateur.connect(volume);
+  volume.connect(audio.destination);
+  oscillateur.start();
+  oscillateur.stop(audio.currentTime + duree);
+}
+```
+
+Dans l'écouteur de la touche Entrée, juste au-dessus de `dessiner();`, ajoute ensuite :
+
+```js
+    audio = new AudioContext();
+```
+
+Lis la fonction `jouerNote` ligne par ligne :
+
+- `createOscillator` et `createGain` fabriquent l'oscillateur et le volume.
+- `type = "square"` donne un son carré, celui des consoles de jeu des années 80. Essaie aussi
+  `"sine"`, `"triangle"` ou `"sawtooth"` : chacun a son timbre.
+- `frequency.value` reçoit la fréquence de la note.
+- `gain.value = 0.1` règle le volume à un dixième de la force maximale. Au-delà, le son devient vite
+  désagréable dans un casque.
+- Les deux `connect` branchent les câbles : l'oscillateur vers le volume, puis le volume vers la
+  destination.
+- `start` lance la note. `stop` l'arrête `duree` secondes plus tard, car `audio.currentTime` donne
+  l'heure de l'atelier du son.
+
+À toi de jouer maintenant. Écris `jouerNote(880, 0.1);` à l'endroit où le serpent mange la pomme :
+c'est une note aiguë qui dure un dixième de seconde. Trouve ensuite où il perd, et joue une note grave
+et plus longue. Pour choisir tes notes, garde ces repères en tête : vers 150 Hz le son est grave, à
+440 Hz il est moyen, et à partir de 880 Hz il est aigu.
+
+Si tu n'entends rien, vérifie d'abord le volume de l'ordinateur, puis regarde la console. Un message
+qui contient `createOscillator` et `undefined` veut dire que `audio` est encore vide : la ligne
+`audio = new AudioContext();` manque, ou elle n'est pas dans l'écouteur de la touche Entrée.
+
+Pour aller plus loin, la documentation de référence des développeurs web, MDN, présente ces pièces en
+français : <https://developer.mozilla.org/fr/docs/Web/API/Web_Audio_API>. Elle est écrite pour des
+développeurs confirmés, alors ne t'inquiète pas si tout n'y est pas clair. La page de l'oscillateur,
+<https://developer.mozilla.org/fr/docs/Web/API/OscillatorNode>, liste les types de son que tu peux
+essayer.
 
 ## La correction
 

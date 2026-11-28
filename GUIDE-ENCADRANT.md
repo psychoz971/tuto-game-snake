@@ -125,6 +125,9 @@ Le matin, l'élève habille son jeu avec les images du dossier `assets`. Si une 
 la console signale presque toujours un fichier introuvable : le dossier `assets` n'a pas été copié
 dans `mon-jeu`, ou le nom du fichier est mal écrit.
 
+Le défi 2, les sons, demande des haut-parleurs ou un casque. Le tuto fournit et explique la fonction
+`jouerNote` : l'élève doit trouver où l'appeler dans son jeu et choisir ses notes.
+
 Prévoyez la démo en début d'après-midi, cinq minutes par élève. Le tuto lui demande de montrer son jeu,
 d'expliquer un morceau de code et de raconter un bug. Gardez la fin d'après-midi pour le rapport.
 
