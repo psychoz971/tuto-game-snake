@@ -8,7 +8,8 @@ Ce carré est le squelette de ton Snake. Tu y retrouveras tout ce qui fait un je
 variables, des fonctions, des conditions, une boucle de jeu et le clavier.
 
 Tu repars de ton dossier `mon-jeu` d'hier. Si tu ne l'as plus, copie les fichiers du dossier
-`correction` du jour 1.
+`correction` du jour 1, dans les
+[fichiers du stage](../README.md#récupérer-les-fichiers-du-stage).
 
 ## Étape 1 : parler à la console
 

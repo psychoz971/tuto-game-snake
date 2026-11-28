@@ -5,7 +5,8 @@ C'est le dernier jour. Ce matin, tu habilles ton Snake avec de vraies images et 
 ton rapport de stage qui raconte ce que tu as fait.
 
 Tu repars de ton fichier `jeu.js` d'hier. Si tu ne l'as plus, copie les fichiers du dossier
-`correction` du jour 4.
+`correction` du jour 4, dans les
+[fichiers du stage](../README.md#récupérer-les-fichiers-du-stage).
 
 ## Le matin : habiller ton jeu
 
@@ -21,8 +22,10 @@ aussi les images du jeu, dessinées en pixel art :
 | `corps.png` | Un morceau du corps du serpent |
 | `tete-haut.png`, `tete-bas.png`, `tete-gauche.png`, `tete-droite.png` | La tête, tournée dans les quatre directions |
 
-Vérifie que ton dossier ressemble à ceci. S'il te manque le dossier `assets`, copie-le depuis ce
-dépôt.
+Vérifie que ton dossier ressemble à ceci. S'il te manque les images
+(`corps.png`, `herbe.png`…), copie le dossier `assets` complet des [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage) à la
+place du tien. C'est le cas si tu as copié la correction du jour 4 : son dossier `assets` ne
+contient que les polices.
 
 ```
 mon-jeu/

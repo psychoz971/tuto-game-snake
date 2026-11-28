@@ -9,7 +9,9 @@ s'afficher, un score et une courte règle du jeu.
 
 ## Préparer ton dossier
 
-Tout se passe sur ton ordinateur, sans connexion internet. Tu as besoin de deux logiciels :
+Si ce n'est pas déjà fait, copie d'abord [les fichiers du stage](../README.md#récupérer-les-fichiers-du-stage) sur ton
+ordinateur : tu y trouveras chaque soir la correction de la journée. Ensuite, tout se passe sur
+ton ordinateur, sans connexion internet. Tu as besoin de deux logiciels :
 Visual Studio Code pour écrire le code, et un navigateur comme Firefox ou Chrome pour voir le
 résultat.
 
@@ -162,7 +164,7 @@ loin.
 1. Ajoute une section « À propos de moi » avec trois choses que tu aimes. Une liste s'écrit avec la
    balise `<ul>`, et chaque élément avec `<li>`.
 2. Ajoute une image avec la balise `<img src="...">`. Range le fichier de l'image dans ton dossier
-   `mon-jeu`. Tu peux prendre une image du dossier `assets` de ce dépôt.
+   `mon-jeu`. Tu peux prendre une image du dossier `assets` des [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage).
 3. Fais changer la couleur du titre quand la souris passe dessus, avec une règle `h1:hover`.
 4. Remplace la couleur de fond par un dégradé avec `background: linear-gradient(...) fixed;`. Le
    mot `fixed` étire le dégradé sur toute la fenêtre.

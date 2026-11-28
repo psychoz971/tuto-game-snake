@@ -5,7 +5,8 @@ le terrain. Le serpent grandit chaque fois qu'il la mange, ton score s'affiche s
 partie s'arrête si le serpent touche un mur ou se mord la queue.
 
 Tu repars de ton fichier `jeu.js` d'hier. Si tu ne l'as plus, copie les fichiers du dossier
-`correction` du jour 3.
+`correction` du jour 3, dans les
+[fichiers du stage](../README.md#récupérer-les-fichiers-du-stage).
 
 ## Étape 1 : la pomme et le score
 
@@ -122,7 +123,8 @@ Ton jeu fonctionne, mais son titre et son message « Perdu ! » utilisent encore
 caractères ordinaires de l'ordinateur. Une police, qu'on appelle aussi une fonte, donne une grande
 partie de son ambiance à un jeu. Tu vas en choisir une et l'embarquer dans ta page.
 
-Commence par copier le dossier `assets` de ce dépôt en entier dans ton dossier `mon-jeu`. Il contient
+Commence par copier le dossier `assets` des [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage) en entier
+dans ton dossier `mon-jeu`. Il contient
 les polices dans `assets/polices`, et les images dont tu te serviras demain.
 
 Ouvre ensuite le fichier `assets/polices/apercu.html` dans le navigateur. Il montre cinq polices de
