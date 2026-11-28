@@ -84,6 +84,17 @@ Le fichier [GUIDE-ENCADRANT.md](GUIDE-ENCADRANT.md) s'adresse à ton encadrant, 
 t'accompagne pendant le stage. Il donne les points à expliquer chaque jour, les erreurs fréquentes
 et les réponses aux défis.
 
+## Et après ?
+
+Tu as terminé ton Snake et tu veux aller plus loin ? Le tuto du
+[Shoot'em up spatial](https://github.com/psychoz971/tuto-game-spaceshooter) est fait pour toi. En
+cinq jours, tu y construis un jeu de tir spatial, avec des ennemis tirés au hasard, des météorites,
+des bonus, trois boss et une animation de passage d'un monde à l'autre. Il part de ce que tu as appris
+ici, et t'apprend à organiser un programme plus grand.
+
+Tu peux aussi faire le [Casse-brique](https://github.com/psychoz971/tuto-game-brickbreaker), qui reprend les mêmes premiers jours avec un autre
+jeu.
+
 ## Les mots du stage
 
 Chaque mot nouveau est expliqué dans le tuto, le jour où il apparaît. Si tu l'as oublié,
