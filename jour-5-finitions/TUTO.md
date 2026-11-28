@@ -1,0 +1,223 @@
+# Jour 5 : finitions, démo et rapport
+
+C'est le dernier jour. Ce matin, tu habilles ton Snake avec de vraies images et tu lui ajoutes un
+écran d'accueil. En début d'après-midi, tu présentes ton jeu à l'équipe. Tu termines par la partie de
+ton rapport de stage qui raconte ce que tu as fait.
+
+Tu repars de ton fichier `jeu.js` d'hier. Si tu ne l'as plus, copie les fichiers du dossier
+`correction` du jour 4.
+
+## Le matin : habiller ton jeu
+
+### Étape 1 : copier les images
+
+Le dossier `assets` de ce dépôt contient les images du jeu, dessinées en pixel art :
+
+| Fichier | Ce qu'il représente |
+| --- | --- |
+| `herbe.png` | Le terrain, de la taille de la zone de jeu |
+| `pomme.png` | La pomme |
+| `corps.png` | Un morceau du corps du serpent |
+| `tete-haut.png`, `tete-bas.png`, `tete-gauche.png`, `tete-droite.png` | La tête, tournée dans les quatre directions |
+
+Copie le dossier `assets` en entier dans ton dossier `mon-jeu`. Ton dossier ressemble alors à ceci :
+
+```
+mon-jeu/
+├── assets/
+│   ├── corps.png
+│   ├── herbe.png
+│   └── ...
+├── index.html
+├── style.css
+└── jeu.js
+```
+
+### Étape 2 : charger les images
+
+Juste sous la fonction `placerPomme`, ajoute :
+
+```js
+function chargerImage(nomDuFichier) {
+  const image = new Image();
+  image.src = "assets/" + nomDuFichier;
+  return image;
+}
+
+const imageHerbe = chargerImage("herbe.png");
+const imagePomme = chargerImage("pomme.png");
+const imageCorps = chargerImage("corps.png");
+const imageTeteHaut = chargerImage("tete-haut.png");
+const imageTeteBas = chargerImage("tete-bas.png");
+const imageTeteGauche = chargerImage("tete-gauche.png");
+const imageTeteDroite = chargerImage("tete-droite.png");
+```
+
+Rien ne change encore à l'écran. Les images sont chargées, mais le programme ne les dessine pas.
+
+#### Ce qu'il faut comprendre
+
+`new Image()` crée une image vide, et `src` lui indique le fichier à charger. Le signe `+` colle deux
+textes l'un à l'autre : `"assets/" + "herbe.png"` donne `"assets/herbe.png"`, le chemin du fichier
+depuis ton dossier `mon-jeu`.
+
+La fonction `chargerImage` t'évite d'écrire ces trois lignes sept fois. Si une image ne s'affiche pas
+tout à l'heure, regarde la console : elle signale un fichier introuvable quand le chemin ou le nom
+est mal écrit.
+
+### Étape 3 : dessiner avec les images
+
+Remplace toute la fonction `dessinerCase` par ces deux fonctions :
+
+```js
+function dessinerImage(image, x, y) {
+  ctx.drawImage(image, x * tailleCase, y * tailleCase);
+}
+
+function imageDeLaTete() {
+  if (dx === 1) { return imageTeteDroite; }
+  if (dx === -1) { return imageTeteGauche; }
+  if (dy === -1) { return imageTeteHaut; }
+  return imageTeteBas;
+}
+```
+
+Remplace ensuite toute la fonction `dessiner` par :
+
+```js
+function dessiner() {
+  ctx.drawImage(imageHerbe, 0, 0);
+  dessinerImage(imagePomme, pomme.x, pomme.y);
+  for (const morceau of serpent) {
+    dessinerImage(imageCorps, morceau.x, morceau.y);
+  }
+  dessinerImage(imageDeLaTete(), serpent[0].x, serpent[0].y);
+}
+```
+
+Recharge la page. Le serpent avance maintenant sur de l'herbe, il mange une vraie pomme et sa tête
+regarde dans la direction où il va.
+
+#### Ce qu'il faut comprendre
+
+`drawImage(image, x, y)` colle une image dans la zone de jeu, son coin en haut à gauche placé au point
+`(x, y)`. Les images du serpent et de la pomme font exactement la taille d'une case, et l'image de
+l'herbe celle de toute la zone de jeu. Il n'y a donc rien à agrandir ni à réduire.
+
+L'herbe remplace le fond noir : comme elle couvre toute la zone, elle efface aussi l'image précédente.
+
+La fonction `imageDeLaTete` choisit la tête selon la direction. Elle s'arrête au premier `return`
+exécuté. Si aucune des trois conditions n'est vraie, le serpent descend, et la dernière ligne renvoie
+la tête tournée vers le bas.
+
+Le corps est dessiné en entier, puis la tête est redessinée par-dessus la première case. L'ordre des
+dessins compte : ce qui est dessiné en dernier passe devant.
+
+### Étape 4 : un message de fin lisible
+
+Sur l'herbe claire, le texte blanc « Perdu ! » se lit mal. Dans la fonction `finDePartie`, juste sous
+la ligne `clearInterval(boucle);`, ajoute :
+
+```js
+  ctx.fillStyle = "rgba(0, 0, 0, 0.6)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+```
+
+Perds une partie exprès : le terrain s'assombrit derrière le message.
+
+#### Ce qu'il faut comprendre
+
+`rgba` décrit une couleur par sa quantité de rouge, de vert et de bleu, puis par son opacité. Une
+opacité de 1 donne une couleur pleine, et 0 une couleur invisible. Avec 0,6, le noir est
+semi-transparent : on voit encore le terrain à travers, comme à travers des lunettes de soleil.
+
+### Étape 5 : un écran d'accueil
+
+Pour l'instant, la partie démarre dès l'ouverture de la page. Ajoute un écran d'accueil qui attend que
+le joueur soit prêt.
+
+Repère les deux lignes qui précèdent l'écouteur du clavier :
+
+```js
+dessiner();
+const boucle = setInterval(tour, 150);
+```
+
+Remplace-les par :
+
+```js
+let boucle;
+ctx.fillStyle = "white";
+ctx.font = "20px sans-serif";
+ctx.textAlign = "center";
+ctx.fillText("Appuie sur Entrée pour jouer", canvas.width / 2, canvas.height / 2);
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Enter" && !boucle) {
+    dessiner();
+    boucle = setInterval(tour, 150);
+  }
+});
+```
+
+Recharge la page. Le message d'accueil s'affiche, et la partie commence quand tu appuies sur Entrée.
+
+#### Ce qu'il faut comprendre
+
+`let boucle;` crée la variable sans rien mettre dedans. Le point d'exclamation de `!boucle` veut dire
+« non » : la condition se lit « si on appuie sur Entrée et que la boucle n'existe pas encore ». Une
+fois la partie lancée, `boucle` contient la boucle de jeu, et un nouvel appui sur Entrée ne fait plus
+rien.
+
+L'écran d'accueil a un autre avantage. Le navigateur charge les images pendant que le joueur lit le
+message, si bien qu'elles sont prêtes quand la partie commence.
+
+### Étape 6 : un jeu qui te ressemble
+
+Il te reste la fin de la matinée pour soigner ton jeu. Choisis deux ou trois défis que tu n'as pas
+encore faits, au jour 3 ou au jour 4. Vérifie aussi ta page : ton prénom dans le titre, tes couleurs,
+et une règle du jeu à jour dans la section « Comment jouer ». Pense à y indiquer la touche Entrée.
+
+## Le début d'après-midi : la démo
+
+Tu as cinq minutes pour présenter ton jeu à l'équipe. Prépare ces trois moments :
+
+1. Montrer ton jeu en jouant une partie.
+2. Expliquer un morceau de code dont tu es fier, en l'affichant dans Visual Studio Code.
+3. Raconter un bug que tu as rencontré, et comment tu l'as trouvé.
+
+Fais ensuite jouer l'autre stagiaire à ton jeu, et joue au sien.
+
+## La fin d'après-midi : ton rapport de stage
+
+Ta semaine fournit la matière de la partie « ce que j'ai fait » de ton rapport. Voici un plan possible :
+
+1. L'entreprise et le métier de développeur.
+2. Les outils : Visual Studio Code, le navigateur et la console.
+3. Les trois langages du web : le HTML pour le contenu, le CSS pour l'apparence et le JavaScript pour le
+   programme.
+4. Ton jeu, étape par étape, avec des captures d'écran. Tes copies `mon-jeu-jour1` à `mon-jeu-jour4`
+   te permettent de refaire celles des jours précédents.
+5. Une difficulté que tu as rencontrée, et comment tu l'as résolue.
+6. Ce que tu retiens de ce stage.
+
+Pour une capture d'écran sous Windows, appuie sur Windows + Maj + S, puis sélectionne la zone voulue.
+
+## Défis
+
+1. Dessine ta propre image pour remplacer la pomme, par exemple une fraise ou une étoile.
+2. Ajoute une note aiguë quand le serpent mange, et une note grave quand il perd.
+3. Reprends un défi des jours précédents que tu n'as pas eu le temps de faire.
+
+Pour le défi 1, le site piskelapp.com permet de dessiner en pixel art dans le navigateur. Choisis une
+image de 20 pixels sur 20, exporte-la en PNG, puis range-la dans ton dossier `assets` sous le nom
+`pomme.png`, à la place de l'ancienne.
+
+Pour le défi 2, tu n'as besoin d'aucun fichier de son : le navigateur sait fabriquer des notes avec
+`new AudioContext()`.
+
+## La correction
+
+Le dossier `correction` contient le jeu final, avec sa propre copie des images. Le dossier `defis`
+contient la solution du défi 2, et les lignes ajoutées y sont signalées par un commentaire `DÉFI`. Le
+défi 1 n'a pas de solution unique : c'est ton dessin.
