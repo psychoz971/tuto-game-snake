@@ -4,16 +4,19 @@ Aujourd'hui, tu construis une page web à ton nom. Elle contiendra un emplacemen
 Snake, que tu programmeras les jours suivants. Tu vas découvrir deux des trois langages du web : le
 HTML, qui décrit le contenu de la page, et le CSS, qui décrit son apparence.
 
-À la fin de la journée, ta page affiche ton titre, une zone noire encadrée où le jeu viendra
-s'afficher, un score et une courte règle du jeu.
+À la fin de la journée, ta page affiche ton titre, la zone de jeu, un carré noir encadré où le jeu
+viendra s'afficher, puis un score et une courte règle du jeu.
+
+Si un mot t'échappe, retrouve-le dans
+[les mots du stage](../README.md#les-mots-du-stage), à la fin du README.
 
 ## Préparer ton dossier
 
-Si ce n'est pas déjà fait, copie d'abord [les fichiers du stage](../README.md#récupérer-les-fichiers-du-stage) sur ton
-ordinateur : tu y trouveras chaque soir la correction de la journée. Ensuite, tout se passe sur
-ton ordinateur, sans connexion internet. Tu as besoin de deux logiciels :
-Visual Studio Code pour écrire le code, et un navigateur comme Firefox ou Chrome pour voir le
-résultat.
+Si ce n'est pas déjà fait, copie d'abord [les fichiers du
+stage](../README.md#récupérer-les-fichiers-du-stage) sur ton ordinateur : tu y trouveras chaque soir
+la correction de la journée. Ensuite, tout se passe sur ton ordinateur, sans connexion internet. Tu
+as besoin de deux logiciels : Visual Studio Code pour écrire le code, et un navigateur comme Firefox
+ou Chrome pour voir le résultat.
 
 1. Crée un dossier `mon-jeu` à un endroit facile à retrouver, par exemple sur le bureau.
 2. Ouvre ce dossier dans Visual Studio Code avec le menu Fichier, puis Ouvrir le dossier.
@@ -77,9 +80,17 @@ Le HTML est fait de **balises**. Elles vont presque toujours par paires : `<p>` 
 et `</p>` le ferme. Les balises s'emboîtent comme des boîtes rangées les unes dans les autres. Le
 `<header>` contient le titre, le `<main>` contient le jeu, et le tout est rangé dans le `<body>`.
 
-La balise `<canvas>` crée une zone de dessin de 400 pixels sur 400. C'est là que ton jeu s'affichera.
-L'attribut `id="jeu"` lui donne un nom unique, qui permettra au programme de la retrouver. Le
-`<span id="score">` porte lui aussi un nom, parce que le programme y écrira ton score.
+Le haut du fichier prépare la page sans rien afficher. `<!DOCTYPE html>` annonce une page web. Le
+`<head>` contient ses réglages : `<meta charset="UTF-8">` permet d'afficher les accents, et
+`<title>` donne le nom écrit dans l'onglet du navigateur.
+
+Une balise peut porter des **attributs** : des précisions écrites dans la balise ouvrante, sous la
+forme `nom="valeur"`. Ainsi, `lang="fr"` indique que la page est écrite en français.
+
+La balise `<canvas>` crée la **zone de jeu**, un rectangle de 400 pixels sur 400 où le programme
+dessinera. Canvas veut dire « toile » en anglais. L'attribut `id="jeu"` donne à cette zone un nom
+unique, qui permettra au programme de la retrouver. Le `<span id="score">` porte lui aussi un nom,
+parce que le programme y écrira ton score.
 
 Les deux lignes `<link>` et `<script>` relient la page à tes deux autres fichiers : `style.css` pour
 l'apparence et `jeu.js` pour le programme.
@@ -133,18 +144,19 @@ automatiquement les marges de gauche et de droite pour la centrer.
 C'est ta page, elle doit te ressembler. Change le titre et le sous-titre, puis choisis tes couleurs.
 
 Pour essayer des couleurs sans modifier ton fichier, fais un clic droit sur la page puis choisis
-Inspecter. Un panneau s'ouvre. Clique sur un élément, puis sur un carré de couleur dans la partie
-Styles : une palette apparaît et la page change en direct. Quand une couleur te plaît, recopie son
-code dans `style.css`, car les essais faits dans l'inspecteur disparaissent au rechargement.
+Inspecter. Les **outils du navigateur** s'ouvrent : c'est une fenêtre réservée aux développeurs.
+Clique sur un élément, puis sur un carré de couleur dans la partie Styles (Règles dans Firefox) :
+une palette apparaît et la page change en direct. Quand une couleur te plaît, recopie son code dans
+`style.css`, car les essais faits dans les outils du navigateur disparaissent au rechargement.
 
-## Sauvegarder ta journée
+## Garder une copie de ta journée
 
 Avant de partir, copie ton dossier `mon-jeu` et nomme la copie `mon-jeu-jour1`. Tu continueras demain
 dans `mon-jeu`. Si quelque chose casse, tu pourras toujours revenir à la version d'aujourd'hui.
 
-#### Bonus : sauvegarder comme un développeur
+#### Bonus : garder l'historique comme un développeur
 
-Les développeurs n'enregistrent pas des copies de dossiers. Ils utilisent un outil appelé git, qui
+Les développeurs ne gardent pas des copies de dossiers. Ils utilisent un outil appelé git, qui
 garde l'historique de chaque version. Visual Studio Code sait s'en servir sans que tu aies à taper de
 commande.
 
@@ -164,7 +176,8 @@ loin.
 1. Ajoute une section « À propos de moi » avec trois choses que tu aimes. Une liste s'écrit avec la
    balise `<ul>`, et chaque élément avec `<li>`.
 2. Ajoute une image avec la balise `<img src="...">`. Range le fichier de l'image dans ton dossier
-   `mon-jeu`. Tu peux prendre une image du dossier `assets` des [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage).
+   `mon-jeu`. Tu peux prendre une image du dossier `assets`, qui range les images et les polices,
+   dans les [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage).
 3. Fais changer la couleur du titre quand la souris passe dessus, avec une règle `h1:hover`.
 4. Remplace la couleur de fond par un dégradé avec `background: linear-gradient(...) fixed;`. Le
    mot `fixed` étire le dégradé sur toute la fenêtre.
@@ -173,7 +186,8 @@ loin.
 
 Le dossier `correction` contient la page telle qu'elle doit être à la fin de la journée. Ouvre son
 `index.html` dans le navigateur pour comparer avec la tienne. Le dossier `defis` contient une solution
-pour chaque défi, et les lignes ajoutées y sont signalées par un commentaire `DÉFI`.
+pour chaque défi, et les lignes ajoutées y sont signalées par un commentaire `DÉFI` : une note
+laissée dans le code pour les humains, que le navigateur ignore.
 
 Regarde la correction seulement après avoir cherché. Quand ta page ne marche pas, compare-la ligne par
 ligne avec celle de la correction : l'erreur est souvent une balise mal fermée ou un point-virgule

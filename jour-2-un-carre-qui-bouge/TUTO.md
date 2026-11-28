@@ -11,10 +11,13 @@ Tu repars de ton dossier `mon-jeu` d'hier. Si tu ne l'as plus, copie les fichier
 `correction` du jour 1, dans les
 [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage).
 
+Si un mot t'échappe, retrouve-le dans
+[les mots du stage](../README.md#les-mots-du-stage), à la fin du README.
+
 ## Étape 1 : parler à la console
 
-Le navigateur cache une fenêtre réservée aux développeurs, la console. C'est là que s'affichent les
-messages de ton programme et ses erreurs.
+Les outils du navigateur, que tu as ouverts hier pour essayer des couleurs, contiennent aussi la
+console. C'est là que s'affichent les messages de ton programme et ses erreurs.
 
 Dans `jeu.js`, tape :
 
@@ -41,7 +44,7 @@ la remplacer par une autre.
 Quand ton programme ne marche pas, regarde toujours la console en premier. Le message d'erreur te dit
 ce qui ne va pas et à quelle ligne.
 
-## Étape 2 : dessiner sur le canvas
+## Étape 2 : dessiner dans la zone de jeu
 
 Efface tout le contenu de `jeu.js` et tape :
 
@@ -60,14 +63,18 @@ Essaie maintenant de dessiner un carré dans chaque coin de la zone de jeu. Il t
 
 #### Ce qu'il faut comprendre
 
-La première ligne retrouve la zone de dessin grâce à son `id="jeu"`, celui que tu as écrit hier dans
+La première ligne retrouve la zone de jeu grâce à son `id="jeu"`, celui que tu as écrit hier dans
 `index.html`. La deuxième ligne prend le pinceau de cette zone, que l'on appelle `ctx`. Le mot `const`
-crée une boîte que l'on ne remplacera jamais par une autre : la zone de dessin et son pinceau
+crée une boîte que l'on ne remplacera jamais par une autre : la zone de jeu et son pinceau
 restent les mêmes pendant tout le jeu.
 
-`fillStyle` choisit la couleur du pinceau. `fillRect(x, y, largeur, hauteur)` peint un rectangle plein.
-Le point de départ (0, 0) est le coin en haut à gauche. Le `x` augmente vers la droite et le `y`
-augmente **vers le bas**, à l'inverse de ce que tu fais en maths.
+Le **point** relie un nom à ce qui est rangé dedans. `ctx.fillStyle` se lit « le fillStyle de
+ctx », un réglage rangé dans le pinceau. De même, `document.getElementById` cherche un élément dans le
+document, c'est-à-dire dans ta page.
+
+`fillStyle` choisit la couleur du pinceau. `fillRect(x, y, largeur, hauteur)` peint un rectangle
+plein. Le point de départ (0, 0) est le coin en haut à gauche. Le `x` augmente vers la droite et le
+`y` augmente **vers le bas**, à l'inverse de ce que tu fais en maths.
 
 ## Étape 3 : une fonction pour dessiner
 
@@ -95,12 +102,15 @@ Le résultat à l'écran ne change pas, mais le programme est maintenant prêt �
 
 #### Ce qu'il faut comprendre
 
-Une **fonction** regroupe des instructions sous un nom. Le mot `function` la crée, et la dernière ligne
-`dessiner();` l'appelle, c'est-à-dire qu'elle exécute ses instructions. Tu pourras l'appeler autant de
-fois que tu veux.
+Une **fonction** regroupe des instructions sous un nom. Le mot `function` la crée, et la dernière
+ligne `dessiner();` l'appelle, c'est-à-dire qu'elle exécute ses instructions. Tu pourras l'appeler
+autant de fois que tu veux.
 
 La fonction peint d'abord tout le fond en noir, puis le carré. Sans ce fond, chaque nouveau dessin
 s'ajouterait aux anciens, et le carré laisserait une traînée derrière lui.
+
+`canvas.width` donne la largeur de la zone de jeu, et `canvas.height` sa hauteur : ici 400 et 400.
+Peindre un rectangle de cette taille à partir de (0, 0) couvre donc toute la zone.
 
 La position du carré est rangée dans les variables `x` et `y`. Pour déplacer le carré, il suffira de
 changer ces deux valeurs et de redessiner.
@@ -134,10 +144,10 @@ Après l'enregistrement et le rechargement, le carré part vers la droite et sor
 
 #### Ce qu'il faut comprendre
 
-`setInterval(tour, 16)` demande au navigateur d'appeler la fonction `tour` toutes les 16 millisecondes,
-soit environ 60 fois par seconde. À chaque tour, le carré avance un peu, puis le programme redessine
-tout. Tous les jeux vidéo fonctionnent ainsi, comme les images d'un dessin animé qui défilent assez
-vite pour donner l'illusion du mouvement.
+`setInterval(tour, 16)` demande au navigateur d'appeler la fonction `tour` toutes les 16
+millisecondes, soit environ 60 fois par seconde. À chaque tour, le carré avance un peu, puis le
+programme redessine tout. C'est la **boucle de jeu**. Tous les jeux vidéo fonctionnent ainsi, comme
+les images d'un dessin animé qui défilent assez vite pour donner l'illusion du mouvement.
 
 `vx` est la vitesse horizontale : le nombre de pixels parcourus vers la droite à chaque tour. `vy` est
 la vitesse verticale. Une vitesse négative fait aller à gauche ou vers le haut.
@@ -202,9 +212,9 @@ chaque touche. Si la page défile en même temps, ne t'inquiète pas, tu régler
 #### Ce qu'il faut comprendre
 
 Chaque fois que tu appuies sur une touche, le navigateur prévient ton programme. On appelle cela un
-**événement**. `addEventListener` dit au navigateur quelle fonction appeler quand l'événement
-`keydown`, « touche enfoncée », se produit. La variable `e` contient les informations sur la touche,
-et `e.key` donne son nom.
+**événement**. `addEventListener` installe un **écouteur** : une fonction qui attend l'événement
+`keydown`, « touche enfoncée », et que le navigateur appelle chaque fois qu'il se produit. La
+variable `e` contient les informations sur la touche, et `e.key` donne son nom.
 
 Le triple égal `===` compare deux valeurs et répond vrai ou faux. Ne le confonds pas avec le simple
 `=`, qui range une valeur dans une variable.
@@ -215,15 +225,15 @@ Ton programme contient maintenant tout le squelette d'un jeu :
 
 | Élément | Son rôle |
 | --- | --- |
-| Le canvas et `ctx` | La zone de dessin et le pinceau |
-| La fonction `dessiner` | Repeindre tout l'écran |
+| `canvas` et `ctx` | La zone de jeu et son pinceau |
+| La fonction `dessiner` | Repeindre toute la zone de jeu |
 | La fonction `tour` | Faire avancer le jeu d'un pas, puis redessiner |
 | `setInterval` | Appeler `tour` en boucle |
-| `addEventListener` | Réagir au clavier |
+| `addEventListener` | Installer un écouteur, pour réagir au clavier |
 
 Demain, tu repartiras d'un fichier `jeu.js` vide pour construire ton Snake, avec ces mêmes briques.
 
-## Sauvegarder ta journée
+## Garder une copie de ta journée
 
 Avant de partir, copie ton dossier `mon-jeu` et nomme la copie `mon-jeu-jour2`.
 

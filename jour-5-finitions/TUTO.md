@@ -8,6 +8,9 @@ Tu repars de ton fichier `jeu.js` d'hier. Si tu ne l'as plus, copie les fichiers
 `correction` du jour 4, dans les
 [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage).
 
+Si un mot t'échappe, retrouve-le dans
+[les mots du stage](../README.md#les-mots-du-stage), à la fin du README.
+
 ## Le matin : habiller ton jeu
 
 ### Étape 1 : découvrir les images
@@ -22,10 +25,10 @@ aussi les images du jeu, dessinées en pixel art :
 | `corps.png` | Un morceau du corps du serpent |
 | `tete-haut.png`, `tete-bas.png`, `tete-gauche.png`, `tete-droite.png` | La tête, tournée dans les quatre directions |
 
-Vérifie que ton dossier ressemble à ceci. S'il te manque les images
-(`corps.png`, `herbe.png`…), copie le dossier `assets` complet des [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage) à la
-place du tien. C'est le cas si tu as copié la correction du jour 4 : son dossier `assets` ne
-contient que les polices.
+Vérifie que ton dossier ressemble à ceci. S'il te manque les images (`corps.png`, `herbe.png`…),
+copie le dossier `assets` complet des [fichiers du
+stage](../README.md#récupérer-les-fichiers-du-stage) à la place du tien. C'est le cas si tu as copié
+la correction du jour 4 : son dossier `assets` ne contient que les polices.
 
 ```
 mon-jeu/
@@ -134,8 +137,9 @@ Perds une partie exprès : le terrain s'assombrit derrière le message.
 #### Ce qu'il faut comprendre
 
 `rgba` décrit une couleur par sa quantité de rouge, de vert et de bleu, puis par son opacité. Une
-opacité de 1 donne une couleur pleine, et 0 une couleur invisible. Avec 0,6, le noir est
-semi-transparent : on voit encore le terrain à travers, comme à travers des lunettes de soleil.
+opacité de 1 donne une couleur pleine, et 0 une couleur invisible. Avec 0,6, écrit `0.6` dans le
+code, le noir est semi-transparent : on voit encore le terrain à travers, comme à travers des
+lunettes de soleil.
 
 ### Étape 5 : un écran d'accueil
 
@@ -168,7 +172,7 @@ document.addEventListener("keydown", function (e) {
 });
 ```
 
-Recharge la page. Le message d'accueil s'affiche, et la partie commence quand tu appuies sur Entrée.
+Recharge la page. L'écran d'accueil s'affiche, et la partie commence quand tu appuies sur Entrée.
 
 #### Ce qu'il faut comprendre
 
@@ -202,7 +206,8 @@ Fais ensuite jouer l'autre stagiaire à ton jeu, et joue au sien.
 
 ## La fin d'après-midi : ton rapport de stage
 
-Ta semaine fournit la matière de la partie « ce que j'ai fait » de ton rapport. Voici un plan possible :
+Ta semaine fournit la matière de la partie « ce que j'ai fait » de ton rapport. Voici un plan
+possible :
 
 1. L'entreprise et le métier de développeur.
 2. Les outils : Visual Studio Code, le navigateur et la console.
@@ -303,6 +308,6 @@ essayer.
 
 ## La correction
 
-Le dossier `correction` contient le jeu final, avec sa propre copie des images et de la police. Le dossier `defis`
-contient la solution du défi 2, et les lignes ajoutées y sont signalées par un commentaire `DÉFI`. Le
-défi 1 n'a pas de solution unique : c'est ton dessin.
+Le dossier `correction` contient le jeu final, avec sa propre copie des images et de la police. Le
+dossier `defis` contient la solution du défi 2, et les lignes ajoutées y sont signalées par un
+commentaire `DÉFI`. Le défi 1 n'a pas de solution unique : c'est ton dessin.

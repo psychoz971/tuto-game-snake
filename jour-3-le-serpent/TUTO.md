@@ -4,11 +4,14 @@ Aujourd'hui, ton carré devient un serpent. À la fin de la journée, un serpent
 tout seul sur une grille, et tu le diriges avec les flèches du clavier. Il ne sait pas encore manger
 ni perdre : ce sera pour demain.
 
-Tu vas découvrir deux nouveautés par rapport au jour 2. Le terrain devient une **grille** de cases,
-et le serpent devient un **tableau**, c'est-à-dire une liste de cases.
+Tu vas découvrir deux nouveautés par rapport au jour 2. La zone de jeu devient une **grille** de
+cases, et le serpent devient une **liste** de cases.
 
 Tu gardes `index.html` et `style.css` tels qu'ils sont. Avant de commencer, vérifie que tu as bien
 copié ton dossier en `mon-jeu-jour2`, car tu vas repartir d'un fichier `jeu.js` vide.
+
+Si un mot t'échappe, retrouve-le dans
+[les mots du stage](../README.md#les-mots-du-stage), à la fin du README.
 
 ## Étape 1 : la grille et le serpent
 
@@ -47,8 +50,12 @@ Enregistre et recharge. Trois cases vertes alignées apparaissent au milieu de l
 
 #### Ce qu'il faut comprendre
 
-Le terrain est découpé en colonnes et en lignes de cases, comme une bataille navale. Une case se
-repère par son numéro de colonne `x` et son numéro de ligne `y`, en comptant à partir de 0.
+La zone de jeu est découpée en colonnes et en lignes de cases, comme une bataille navale. Une case
+se repère par son numéro de colonne `x` et son numéro de ligne `y`, en comptant à partir de 0.
+
+Ce qui suit `//` sur une ligne est un **commentaire** : une note pour les humains, que le navigateur
+ignore. Tu n'es pas obligé de la taper. Les lignes `DÉFI` des solutions sont des commentaires de ce
+genre.
 
 La fonction `dessinerCase` transforme ce numéro de case en pixels, en le multipliant par la taille
 d'une case. Elle peint un carré un peu plus petit que la case, avec `tailleCase - 2`, pour laisser un
@@ -58,20 +65,24 @@ Les noms entre les parenthèses de `function dessinerCase(x, y, couleur)` sont d
 reçoivent les valeurs données à chaque appel : avec `dessinerCase(10, 10, "lime")`, `x` et `y` valent
 10 et `couleur` vaut `"lime"` à l'intérieur de la fonction.
 
-Les accolades `{ x: 10, y: 10 }` créent un **objet**, une petite boîte qui range plusieurs valeurs sous
-un même nom. Ici, chaque objet range la colonne et la ligne d'une case.
+Les accolades `{ x: 10, y: 10 }` créent un **objet**, une petite boîte qui range plusieurs valeurs
+sous un même nom. Ici, chaque objet range la colonne et la ligne d'une case. Pour lire une de ces
+valeurs, tu utilises le point, comme pour `canvas.width` : `morceau.x` se lit « le x de morceau ».
+Ces valeurs s'écrivent `nom: valeur`, comme les propriétés du CSS, mais ce n'est pas la même chose :
+elles appartiennent au programme, pas à l'apparence de la page.
 
-Les crochets `[ ... ]` créent un **tableau**, une liste de valeurs rangées dans l'ordre. Le serpent est
-un tableau de trois cases. La première, `serpent[0]`, est la tête. Les numéros d'un tableau commencent
-toujours à 0.
+Les crochets `[ ... ]` créent une **liste** de valeurs rangées dans l'ordre. Les développeurs disent
+aussi un tableau. Le serpent est une liste de trois cases. La première, `serpent[0]`, est la tête.
+Les numéros d'une liste commencent toujours à 0.
 
-La ligne `for (const morceau of serpent)` est une **boucle** : elle répète les instructions entre ses
-accolades pour chaque case du tableau. La première fois, `morceau` vaut la tête, puis la case
-suivante, et ainsi de suite jusqu'à la queue.
+La ligne `for (const morceau of serpent)` est une **boucle `for`** : elle répète les instructions
+entre ses accolades pour chaque case de la liste. La première fois, `morceau` vaut la tête, puis la
+case suivante, et ainsi de suite jusqu'à la queue. Ne la confonds pas avec la boucle de jeu : la
+boucle `for` s'arrête une fois la liste parcourue, alors que la boucle de jeu tourne sans fin.
 
 ## Étape 2 : faire avancer le serpent
 
-Juste sous le tableau `serpent`, ajoute la direction du serpent :
+Juste sous la liste `serpent`, ajoute la direction du serpent :
 
 ```js
 let dx = 1;
@@ -95,8 +106,8 @@ Enfin, sous la dernière ligne `dessiner();`, ajoute la boucle de jeu :
 const boucle = setInterval(tour, 150);
 ```
 
-Recharge la page : le serpent avance vers la droite, une case à la fois, puis sort de l'écran. C'est
-normal, tu régleras ce problème demain.
+Recharge la page : le serpent avance vers la droite, une case à la fois, puis sort de la zone de
+jeu. C'est normal, tu régleras ce problème demain.
 
 #### Ce qu'il faut comprendre
 
@@ -104,11 +115,11 @@ Pour avancer, le serpent ne déplace pas toutes ses cases. Il ajoute une nouvell
 `unshift`, puis retire le bout de sa queue avec `pop`. C'est la technique de la chenille : la longueur
 reste la même, mais le serpent a avancé d'une case.
 
-La nouvelle tête se calcule à partir de l'ancienne. `dx` et `dy` valent -1, 0 ou 1, parce que le serpent
-se déplace d'une case à la fois. Avec `dx = 1` et `dy = 0`, la tête avance d'une colonne vers la
-droite.
+La nouvelle tête se calcule à partir de l'ancienne. `dx` et `dy` valent -1, 0 ou 1, parce que le
+serpent se déplace d'une case à la fois. Avec `dx = 1` et `dy = 0`, la tête avance d'une colonne
+vers la droite.
 
-La boucle tourne toutes les 150 millisecondes, bien plus lentement qu'au jour 2. Un serpent qui
+La boucle de jeu tourne toutes les 150 millisecondes, bien plus lentement qu'au jour 2. Un serpent qui
 avancerait d'une case 60 fois par seconde serait impossible à diriger.
 
 ## Étape 3 : diriger le serpent au clavier
@@ -131,8 +142,8 @@ Recharge, clique sur la page, puis dirige le serpent avec les flèches.
 
 #### Ce qu'il faut comprendre
 
-Le signe `&&` veut dire « et », et `!==` veut dire « est différent de ». La première ligne se lit ainsi :
-si tu appuies sur la flèche du haut et que le serpent ne descend pas, alors il monte.
+Le signe `&&` veut dire « et », et `!==` veut dire « est différent de ». La première ligne se lit
+ainsi : si tu appuies sur la flèche du haut et que le serpent ne descend pas, alors il monte.
 
 Cette condition interdit le demi-tour. Un serpent qui descend ne peut pas remonter d'un coup, sinon sa
 tête rentrerait dans son propre corps. Pour voir le problème, retire `&& dy !== 1` de la première
@@ -142,7 +153,7 @@ La dernière condition repère toutes les flèches, parce que leur nom commence 
 `preventDefault` empêche alors le navigateur de faire défiler la page, ce qu'il fait d'habitude avec
 les flèches.
 
-## Sauvegarder ta journée
+## Garder une copie de ta journée
 
 Avant de partir, copie ton dossier `mon-jeu` et nomme la copie `mon-jeu-jour3`.
 
@@ -154,7 +165,7 @@ tomberont plus juste.
 
 1. Dessine la tête d'une autre couleur que le reste du corps.
 2. Fais démarrer le serpent avec six cases au lieu de trois.
-3. Quand le serpent sort d'un côté de l'écran, fais-le réapparaître du côté opposé.
+3. Quand le serpent sort d'un côté de la zone de jeu, fais-le réapparaître du côté opposé.
 4. Trouve le bug : quand le serpent va vers la droite, appuie très vite sur la flèche du haut puis sur
    la flèche de gauche. Le serpent fait demi-tour, alors que c'est interdit. Pourquoi ?
 

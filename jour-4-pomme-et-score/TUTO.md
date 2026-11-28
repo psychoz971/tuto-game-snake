@@ -1,12 +1,15 @@
 # Jour 4 : la pomme et le score
 
-Aujourd'hui, ton serpent devient un vrai jeu. À la fin de la journée, une pomme apparaît au hasard sur
-le terrain. Le serpent grandit chaque fois qu'il la mange, ton score s'affiche sous le jeu, et la
-partie s'arrête si le serpent touche un mur ou se mord la queue.
+Aujourd'hui, ton serpent devient un vrai jeu. À la fin de la journée, une pomme apparaît au hasard
+dans la zone de jeu. Le serpent grandit chaque fois qu'il la mange, ton score s'affiche sous le jeu,
+et la partie s'arrête si le serpent touche un mur ou se mord la queue.
 
 Tu repars de ton fichier `jeu.js` d'hier. Si tu ne l'as plus, copie les fichiers du dossier
 `correction` du jour 3, dans les
 [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage).
+
+Si un mot t'échappe, retrouve-le dans
+[les mots du stage](../README.md#les-mots-du-stage), à la fin du README.
 
 ## Étape 1 : la pomme et le score
 
@@ -48,7 +51,8 @@ ton score augmente et une nouvelle pomme apparaît ailleurs.
 
 #### Ce qu'il faut comprendre
 
-Pour tirer une case au hasard, le programme enchaîne trois calculs. Le tableau suit un exemple :
+Pour tirer une case au hasard, le programme enchaîne trois calculs, appliqués ici à
+un exemple :
 
 | Calcul | Ce qu'il fait | Exemple |
 | --- | --- | --- |
@@ -57,6 +61,9 @@ Pour tirer une case au hasard, le programme enchaîne trois calculs. Le tableau 
 | `Math.floor(...)` | L'arrondit à l'entier inférieur | 9 |
 
 Le résultat est toujours un numéro de case entier, de la première à la dernière colonne.
+
+Si tu affiches ces nombres dans la console, tu verras `0.47` et non 0,47 : en JavaScript, la virgule
+des nombres s'écrit avec un point.
 
 Le mot `else` veut dire « sinon ». Si la tête arrive sur la pomme, le score augmente. Sinon, on retire
 la queue comme avant. Quand le serpent mange, on ne retire donc rien : il a gagné une tête sans perdre
@@ -106,7 +113,9 @@ Recharge et joue. Si le serpent touche un bord ou son propre corps, le jeu s'arr
 #### Ce qu'il faut comprendre
 
 Le signe `||` veut dire « ou ». La première condition de `collision` est vraie si la tête sort à
-gauche, ou à droite, ou en haut, ou en bas. Il suffit qu'une seule de ces quatre situations soit vraie.
+gauche, ou à droite, ou en haut, ou en bas. Il suffit qu'une seule de ces quatre situations soit
+vraie. Le signe `>=` veut dire « supérieur ou égal à » : avec 20 cases numérotées de 0 à 19, une
+tête en colonne 20 est déjà sortie.
 
 Une fonction peut renvoyer une réponse à celui qui l'appelle, avec le mot `return`. Ici, `collision`
 répond `true`, vrai, si la tête touche quelque chose, et `false`, faux, sinon. Dès qu'un `return`
@@ -120,12 +129,12 @@ rangé la boucle dans une variable au jour 3. `fillText` écrit un texte dans la
 ## Étape 3 : une police de jeu vidéo
 
 Ton jeu fonctionne, mais son titre et son message « Perdu ! » utilisent encore les polices de
-caractères ordinaires de l'ordinateur. Une police, qu'on appelle aussi une fonte, donne une grande
+caractères ordinaires de l'ordinateur. Une police donne une grande
 partie de son ambiance à un jeu. Tu vas en choisir une et l'embarquer dans ta page.
 
-Commence par copier le dossier `assets` des [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage) en entier
-dans ton dossier `mon-jeu`. Il contient
-les polices dans `assets/polices`, et les images dont tu te serviras demain.
+Commence par copier le dossier `assets` des [fichiers du
+stage](../README.md#récupérer-les-fichiers-du-stage) en entier dans ton dossier `mon-jeu`. Il
+contient les polices dans `assets/polices`, et les images dont tu te serviras demain.
 
 Ouvre ensuite le fichier `assets/polices/apercu.html` dans le navigateur. Il montre cinq polices de
 style jeu vidéo. Tape le titre de ton jeu dans la case : il s'affiche dans chacune d'elles.
@@ -175,9 +184,10 @@ La règle `@font-face` déclare une police : elle lui donne un nom avec `font-fa
 trouver son fichier avec `src`. Ensuite, n'importe quelle règle peut utiliser ce nom. Comme le fichier
 est rangé dans ton dossier, ta page n'a pas besoin d'internet pour l'afficher.
 
-Après le nom de la police, `sans-serif` est une police de secours. Si le fichier est introuvable, le
-navigateur prend une police ordinaire au lieu d'afficher n'importe quoi. Une faute dans le chemin du
-fichier ne provoque donc pas d'erreur : le titre reste simplement dans l'ancienne police.
+Après le nom de la police, `sans-serif` est une **police de secours**, une police de remplacement.
+Si le fichier est introuvable, le navigateur prend une police ordinaire au lieu d'afficher n'importe
+quoi. Une faute dans le chemin du fichier ne provoque donc pas d'erreur : le titre reste simplement
+dans l'ancienne police.
 
 Le texte dessiné dans la zone de jeu ne suit pas le CSS. C'est pourquoi `ctx.font` doit nommer la
 police lui aussi. Le navigateur ne charge une police que lorsqu'une partie de la page s'en sert. Ici,
@@ -191,7 +201,7 @@ Enfin, une police est une création, protégée comme un dessin ou une musique. 
 proposées sont sous licence OFL, qui autorise à les utiliser et à les partager avec ton jeu. Chacune
 est accompagnée de son fichier de licence, qui doit rester à côté d'elle.
 
-## Sauvegarder ta journée
+## Garder une copie de ta journée
 
 Ton Snake est jouable. Copie ton dossier `mon-jeu` et nomme la copie `mon-jeu-jour4`. Demain matin,
 tu l'habilleras avec les images du dossier `assets`.
@@ -206,7 +216,7 @@ tomberont plus juste.
 2. Fais accélérer le serpent toutes les 5 pommes. Indice : remplace `const boucle` par `let boucle`,
    puis arrête la boucle avec `clearInterval` et relance-la avec un `setInterval` plus rapide.
 3. Permets de rejouer avec la touche Espace au lieu de recharger la page.
-4. Pour les experts : ajoute des murs au milieu du terrain, décrits par un tableau de cases.
+4. Pour les experts : ajoute des murs au milieu de la zone de jeu, décrits par une liste de cases.
 5. Utilise une deuxième police pour afficher le score en grand.
 
 ## La correction
