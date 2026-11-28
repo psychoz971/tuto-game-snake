@@ -196,6 +196,10 @@ tu l'habilleras avec les images du dossier `assets`.
 
 ## Défis
 
+Fais tes défis dans une copie de ton dossier, par exemple `mon-jeu-defis`. Le tuto de demain part du
+programme de la correction, sans les défis : s'ils sont dans `mon-jeu`, certaines consignes ne
+tomberont plus juste.
+
 1. Empêche la pomme d'apparaître sur le serpent.
 2. Fais accélérer le serpent toutes les 5 pommes. Indice : remplace `const boucle` par `let boucle`,
    puis arrête la boucle avec `clearInterval` et relance-la avec un `setInterval` plus rapide.

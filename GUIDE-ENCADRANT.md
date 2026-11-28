@@ -10,8 +10,11 @@ les réponses aux défis.
 Préparez le poste de l'élève la veille, pour que la première matinée soit consacrée au code.
 
 1. Installer Visual Studio Code et un navigateur, Firefox ou Chrome.
-2. Copier ce dépôt sur le poste, par un clonage git ou en téléchargeant l'archive ZIP depuis GitHub.
-3. Ouvrir une correction, par exemple `jour-4-pomme-et-score/correction/index.html`, pour vérifier que
+2. Pour le bonus git du jour 1, installer Git, puis lui donner un nom et une adresse avec
+   `git config --global user.name "Prénom"` et `git config --global user.email "adresse"`. Sans
+   ce réglage, le bouton Valider de Visual Studio Code échoue avec un message en anglais.
+3. Copier ce dépôt sur le poste, par un clonage git ou en téléchargeant l'archive ZIP depuis GitHub.
+4. Ouvrir une correction, par exemple `jour-4-pomme-et-score/correction/index.html`, pour vérifier que
    le navigateur affiche bien le jeu.
 
 Aucune connexion internet n'est nécessaire pendant la semaine, sauf pour le défi Piskel du jour 5.
@@ -92,6 +95,11 @@ il mange : on ajoute la tête, mais on ne retire pas la queue.
 La fonction `collision` introduit `return`. Montrez qu'une fonction peut répondre vrai ou faux, et
 qu'elle s'arrête dès qu'elle répond.
 
+`collision` compare la nouvelle tête à toutes les cases du serpent, y compris le bout de la queue qui
+va pourtant se libérer pendant ce tour. Entrer dans la case que la queue quitte fait donc perdre. Ce
+choix garde le code simple. Un élève qui le remarque peut le corriger en ignorant le dernier morceau
+quand la tête n'arrive pas sur la pomme.
+
 L'étape 3 fait découvrir les polices web. C'est l'occasion de parler de lisibilité : laissez l'élève
 essayer Press Start 2P sur tout le texte de la page, il constatera vite que ce n'est pas lisible.
 Parlez aussi des droits : une police est une création protégée, et les cinq polices proposées sont
@@ -119,6 +127,9 @@ dans `mon-jeu`, ou le nom du fichier est mal écrit.
 
 Prévoyez la démo en début d'après-midi, cinq minutes par élève. Le tuto lui demande de montrer son jeu,
 d'expliquer un morceau de code et de raconter un bug. Gardez la fin d'après-midi pour le rapport.
+
+Le bug du demi-tour, défi 4 du jour 3, est encore présent dans le jeu final. Si l'élève ne l'a pas
+corrigé, proposez-le parmi les défis du matin : il risque de le rencontrer pendant sa démo.
 
 ## Réponses aux défis
 

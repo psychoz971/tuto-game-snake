@@ -39,7 +39,7 @@ Chaque dossier de journée contient trois choses :
 | --- | --- |
 | `TUTO.md` | Le tuto du jour, à suivre dans l'ordre |
 | `correction/` | Ton jeu tel qu'il doit être à la fin de la journée |
-| `defis/` | Une solution pour chaque défi, les lignes ajoutées signalées par `DÉFI` |
+| `defis/` | Une solution pour chaque défi codé, les lignes ajoutées signalées par `DÉFI` |
 
 Pour voir une correction ou une solution fonctionner, ouvre son fichier `index.html` dans le
 navigateur par un double-clic.

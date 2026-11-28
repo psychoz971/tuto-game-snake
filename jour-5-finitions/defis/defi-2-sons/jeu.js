@@ -40,7 +40,7 @@ const imageTeteDroite = chargerImage("tete-droite.png");
 
 // DÉFI 2 : les sons sont fabriqués par le navigateur, sans fichier.
 // Un oscillateur produit une note : plus la fréquence est grande, plus le son est aigu.
-const audio = new AudioContext();
+let audio; // DÉFI 2 : créé à l'appui sur Entrée, car le navigateur bloque le son avant
 
 function jouerNote(frequence, duree) {
   const oscillateur = audio.createOscillator();
@@ -123,7 +123,9 @@ ctx.fillText("Appuie sur Entrée pour jouer", canvas.width / 2, canvas.height / 
 
 document.addEventListener("keydown", function (e) {
   if (e.key === "Enter" && !boucle) {
-    audio.resume(); // DÉFI 2 : le navigateur n'autorise le son qu'après une touche
+    dx = 1; // le serpent part toujours vers la droite,
+    dy = 0; // même si une flèche a été pressée avant
+    audio = new AudioContext(); // DÉFI 2 : le son est autorisé après une touche
     dessiner();
     boucle = setInterval(tour, 150);
   }

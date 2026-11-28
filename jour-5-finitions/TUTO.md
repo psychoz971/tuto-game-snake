@@ -157,6 +157,8 @@ ctx.fillText("Appuie sur Entrée pour jouer", canvas.width / 2, canvas.height / 
 
 document.addEventListener("keydown", function (e) {
   if (e.key === "Enter" && !boucle) {
+    dx = 1; // le serpent part toujours vers la droite,
+    dy = 0; // même si une flèche a été pressée avant
     dessiner();
     boucle = setInterval(tour, 150);
   }
@@ -171,6 +173,10 @@ Recharge la page. Le message d'accueil s'affiche, et la partie commence quand tu
 « non » : la condition se lit « si on appuie sur Entrée et que la boucle n'existe pas encore ». Une
 fois la partie lancée, `boucle` contient la boucle de jeu, et un nouvel appui sur Entrée ne fait plus
 rien.
+
+Les lignes `dx = 1;` et `dy = 0;` remettent le serpent en route vers la droite au moment du départ.
+Sans elles, une flèche pressée pendant l'écran d'accueil pourrait l'envoyer tout droit dans son propre
+corps dès le premier tour.
 
 L'écran d'accueil a un autre avantage. Le navigateur charge les images pendant que le joueur lit le
 message, si bien qu'elles sont prêtes quand la partie commence.

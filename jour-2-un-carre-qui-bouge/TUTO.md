@@ -61,7 +61,8 @@ Essaie maintenant de dessiner un carré dans chaque coin de la zone de jeu. Il t
 
 La première ligne retrouve la zone de dessin grâce à son `id="jeu"`, celui que tu as écrit hier dans
 `index.html`. La deuxième ligne prend le pinceau de cette zone, que l'on appelle `ctx`. Le mot `const`
-crée une boîte dont le contenu ne changera plus.
+crée une boîte que l'on ne remplacera jamais par une autre : la zone de dessin et son pinceau
+restent les mêmes pendant tout le jeu.
 
 `fillStyle` choisit la couleur du pinceau. `fillRect(x, y, largeur, hauteur)` peint un rectangle plein.
 Le point de départ (0, 0) est le coin en haut à gauche. Le `x` augmente vers la droite et le `y`
@@ -221,9 +222,15 @@ Ton programme contient maintenant tout le squelette d'un jeu :
 
 Demain, tu repartiras d'un fichier `jeu.js` vide pour construire ton Snake, avec ces mêmes briques.
 
+## Sauvegarder ta journée
+
 Avant de partir, copie ton dossier `mon-jeu` et nomme la copie `mon-jeu-jour2`.
 
 ## Défis
+
+Fais tes défis dans une copie de ton dossier, par exemple `mon-jeu-defis`. Le tuto de demain part du
+programme de la correction, sans les défis : s'ils sont dans `mon-jeu`, certaines consignes ne
+tomberont plus juste.
 
 1. Change la couleur du carré à chaque rebond. Indice : range la couleur dans une variable.
 2. Fais grossir le carré quand tu appuies sur la touche Espace, dont le nom est `" "`.

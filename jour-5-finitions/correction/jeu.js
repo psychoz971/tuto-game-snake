@@ -105,6 +105,8 @@ ctx.fillText("Appuie sur Entrée pour jouer", canvas.width / 2, canvas.height / 
 
 document.addEventListener("keydown", function (e) {
   if (e.key === "Enter" && !boucle) {
+    dx = 1; // le serpent part toujours vers la droite,
+    dy = 0; // même si une flèche a été pressée avant
     dessiner();
     boucle = setInterval(tour, 150);
   }

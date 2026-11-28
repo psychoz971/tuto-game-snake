@@ -54,6 +54,10 @@ La fonction `dessinerCase` transforme ce numéro de case en pixels, en le multip
 d'une case. Elle peint un carré un peu plus petit que la case, avec `tailleCase - 2`, pour laisser un
 mince espace noir entre deux cases voisines.
 
+Les noms entre les parenthèses de `function dessinerCase(x, y, couleur)` sont des **paramètres**. Ils
+reçoivent les valeurs données à chaque appel : avec `dessinerCase(10, 10, "lime")`, `x` et `y` valent
+10 et `couleur` vaut `"lime"` à l'intérieur de la fonction.
+
 Les accolades `{ x: 10, y: 10 }` créent un **objet**, une petite boîte qui range plusieurs valeurs sous
 un même nom. Ici, chaque objet range la colonne et la ligne d'une case.
 
@@ -143,6 +147,10 @@ les flèches.
 Avant de partir, copie ton dossier `mon-jeu` et nomme la copie `mon-jeu-jour3`.
 
 ## Défis
+
+Fais tes défis dans une copie de ton dossier, par exemple `mon-jeu-defis`. Le tuto de demain part du
+programme de la correction, sans les défis : s'ils sont dans `mon-jeu`, certaines consignes ne
+tomberont plus juste.
 
 1. Dessine la tête d'une autre couleur que le reste du corps.
 2. Fais démarrer le serpent avec six cases au lieu de trois.

@@ -15,7 +15,9 @@ résultat.
 
 1. Crée un dossier `mon-jeu` à un endroit facile à retrouver, par exemple sur le bureau.
 2. Ouvre ce dossier dans Visual Studio Code avec le menu Fichier, puis Ouvrir le dossier.
-3. Crée trois fichiers vides dans ce dossier : `index.html`, `style.css` et `jeu.js`.
+3. Crée trois fichiers vides dans ce dossier : `index.html`, `style.css` et `jeu.js`. Pour chacun,
+   clique sur l'icône Nouveau fichier, à côté du nom du dossier dans la colonne de gauche, puis tape
+   son nom complet avec son extension.
 
 Ton dossier ressemble alors à ceci :
 
@@ -162,7 +164,8 @@ loin.
 2. Ajoute une image avec la balise `<img src="...">`. Range le fichier de l'image dans ton dossier
    `mon-jeu`. Tu peux prendre une image du dossier `assets` de ce dépôt.
 3. Fais changer la couleur du titre quand la souris passe dessus, avec une règle `h1:hover`.
-4. Remplace la couleur de fond par un dégradé avec `background: linear-gradient(...)`.
+4. Remplace la couleur de fond par un dégradé avec `background: linear-gradient(...) fixed;`. Le
+   mot `fixed` étire le dégradé sur toute la fenêtre.
 
 ## La correction
 
