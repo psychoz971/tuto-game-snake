@@ -178,7 +178,8 @@ sauvegarde la plus simple.
 ## Défis
 
 Les défis sont facultatifs. Fais-les si tu as terminé avant les autres ou si tu as envie d'aller plus
-loin.
+loin. Ceux du jour 1 se font directement dans `mon-jeu` : demain, tu repars de ta page telle qu'elle
+est, défis compris.
 
 1. Ajoute une section « À propos de moi » avec trois choses que tu aimes. Une liste s'écrit avec la
    balise `<ul>`, et chaque élément avec `<li>`.

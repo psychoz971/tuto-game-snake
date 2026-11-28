@@ -19,7 +19,7 @@ Chaque dossier correspond à une journée. Ouvre le `TUTO.md` du jour et suis-le
 | 2 | [jour-2-un-carre-qui-bouge](jour-2-un-carre-qui-bouge/TUTO.md) | Un carré qui se déplace et rebondit | Variables, fonctions, boucle de jeu, clavier |
 | 3 | [jour-3-le-serpent](jour-3-le-serpent/TUTO.md) | Un serpent qui avance sur une grille | Listes, objets, boucle `for` |
 | 4 | [jour-4-pomme-et-score](jour-4-pomme-et-score/TUTO.md) | La pomme, le score, la fin de partie et ta police | Hasard, collisions, polices web |
-| 5 | [jour-5-finitions](jour-5-finitions/TUTO.md) | Un jeu habillé d'images, ta démo, ton rapport | Images, écran d'accueil |
+| 5 | [jour-5-finitions](jour-5-finitions/TUTO.md) | Un jeu habillé d'images, ta démo, ton rapport | Images, écran d'accueil, sons en défi |
 
 ## Ce qu'il faut installer
 
@@ -50,7 +50,7 @@ ne travailles pas dedans. Ton jeu, tu le construis dans ton propre dossier `mon-
 
 ## Comment se servir de ce dépôt
 
-Chaque dossier de journée contient trois choses :
+Chaque dossier de journée contient au moins ces trois éléments :
 
 | Élément | Son rôle |
 | --- | --- |

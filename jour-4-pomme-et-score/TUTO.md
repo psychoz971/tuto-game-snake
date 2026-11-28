@@ -4,7 +4,7 @@ Aujourd'hui, ton serpent devient un vrai jeu. À la fin de la journée, une pomm
 dans la zone de jeu. Le serpent grandit chaque fois qu'il la mange, ton score s'affiche sous le jeu,
 et la partie s'arrête si le serpent touche un mur ou se mord la queue.
 
-Tu repars de ton fichier `jeu.js` d'hier. Si tu ne l'as plus, copie les fichiers du dossier
+Tu repars de ton dossier `mon-jeu` d'hier. Si tu ne l'as plus, copie les fichiers du dossier
 `correction` du jour 3, dans les
 [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage).
 
@@ -139,16 +139,21 @@ contient les polices dans `assets/polices`, et les images dont tu te serviras de
 Ouvre ensuite le fichier `assets/polices/apercu.html` dans le navigateur. Il montre cinq polices de
 style jeu vidéo. Tape le titre de ton jeu dans la case : il s'affiche dans chacune d'elles.
 
-| Police | Son style |
-| --- | --- |
-| Press Start 2P | Les bornes d'arcade des années 80, très marquée |
-| VT323 | Un vieux terminal d'ordinateur, fine |
-| Pixelify Sans | Du pixel art moderne, la plus facile à lire |
-| Orbitron | Un style futuriste, comme dans l'espace |
-| Bungee | Des capitales épaisses, idéales pour un titre ou « Perdu ! » |
+| Police | Fichier | Son style |
+| --- | --- | --- |
+| Press Start 2P | `press-start-2p.ttf` | Les bornes d'arcade des années 80, très marquée |
+| VT323 | `vt323.ttf` | Un vieux terminal d'ordinateur, fine |
+| Pixelify Sans | `pixelify-sans.ttf` | Du pixel art moderne, la plus facile à lire |
+| Orbitron | `orbitron.ttf` | Un style futuriste, comme dans l'espace |
+| Bungee | `bungee.ttf` | Des capitales épaisses, idéales pour un titre ou « Perdu ! » |
 
-L'exemple ci-dessous utilise Bungee. Si tu en choisis une autre, remplace partout le nom de la police
-et celui de son fichier.
+L'exemple ci-dessous utilise Bungee. Si tu en choisis une autre, remplace partout `Bungee` par son
+nom et `bungee.ttf` par son fichier, tous deux donnés dans le tableau. La page `apercu.html` les
+écrit aussi en bleu au-dessus de chaque exemple.
+
+Dans `ctx.font`, entoure d'apostrophes un nom qui contient un chiffre ou une espace, par exemple
+`ctx.font = "32px 'Press Start 2P', sans-serif";`. Sans elles, le navigateur ignore toute la
+ligne, taille comprise, et n'affiche aucune erreur.
 
 En haut de `style.css`, ajoute :
 

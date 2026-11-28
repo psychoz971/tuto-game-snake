@@ -76,9 +76,6 @@ ctx.fillRect(190, 190, 20, 20);
 
 Enregistre et recharge. Un petit carré vert apparaît au milieu de la zone noire.
 
-Essaie maintenant de dessiner un carré dans chaque coin de la zone de jeu. Il te faudra quatre lignes
-`fillRect` de plus. Efface-les une fois que tu as réussi.
-
 #### Ce qu'il faut comprendre
 
 La première ligne retrouve la zone de jeu grâce à son `id="jeu"`, celui que tu as écrit hier dans
@@ -93,6 +90,10 @@ document, c'est-à-dire dans ta page.
 `fillStyle` choisit la couleur du pinceau. `fillRect(x, y, largeur, hauteur)` peint un rectangle
 plein. Le point de départ (0, 0) est le coin en haut à gauche. Le `x` augmente vers la droite et le
 `y` augmente **vers le bas**, à l'inverse de ce que tu fais en maths.
+
+Essaie maintenant de dessiner un carré dans chaque coin de la zone de jeu, avec quatre lignes
+`fillRect` de plus. Indice : le carré du coin en bas à droite commence en (380, 380), puisqu'il
+mesure 20 pixels et que la zone en mesure 400. Efface ces lignes une fois que tu as réussi.
 
 ## Étape 3 : une fonction pour dessiner
 

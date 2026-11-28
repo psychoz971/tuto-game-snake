@@ -4,7 +4,7 @@ C'est le dernier jour. Ce matin, tu habilles ton Snake avec de vraies images et 
 écran d'accueil. En début d'après-midi, tu présentes ton jeu à l'équipe. Tu termines par la partie de
 ton rapport de stage qui raconte ce que tu as fait.
 
-Tu repars de ton fichier `jeu.js` d'hier. Si tu ne l'as plus, copie les fichiers du dossier
+Tu repars de ton dossier `mon-jeu` d'hier. Si tu ne l'as plus, copie les fichiers du dossier
 `correction` du jour 4, dans les
 [fichiers du stage](../README.md#récupérer-les-fichiers-du-stage).
 
@@ -188,6 +188,9 @@ corps dès le premier tour.
 L'écran d'accueil a un autre avantage. Le navigateur charge les images pendant que le joueur lit le
 message, si bien qu'elles sont prêtes quand la partie commence.
 
+Le message s'écrit ici dans une police ordinaire. Tu peux y mettre ta police de jeu vidéo, comme
+pour le message de fin : `ctx.font = "20px Bungee, sans-serif";`.
+
 ### Étape 6 : un jeu qui te ressemble
 
 Il te reste la fin de la matinée pour soigner ton jeu. Vérifie d'abord ta page : ton prénom dans le
@@ -217,7 +220,7 @@ Tu as cinq minutes pour présenter ton jeu à l'équipe. Prépare ces trois mome
 2. Expliquer un morceau de code dont tu es fier, en l'affichant dans Visual Studio Code.
 3. Raconter un bug que tu as rencontré, et comment tu l'as trouvé.
 
-Fais ensuite jouer l'autre stagiaire à ton jeu, et joue au sien.
+Fais ensuite jouer les autres stagiaires à ton jeu, et joue aux leurs.
 
 ## La fin d'après-midi : ton rapport de stage
 
@@ -234,6 +237,14 @@ possible :
 6. Ce que tu retiens de ce stage.
 
 Pour une capture d'écran sous Windows, appuie sur Windows + Maj + S, puis sélectionne la zone voulue.
+La capture est copiée : colle-la dans ton rapport avec Ctrl+V.
+
+## Emporter ton jeu
+
+Avant de partir, garde ton jeu. Copie ton dossier `mon-jeu` sur une clé USB, ou compresse-le pour
+te l'envoyer : fais un clic droit sur le dossier, puis choisis Compresser vers et Fichier ZIP. Sous
+Windows 10, c'est Envoyer vers, puis Dossier compressé. Ton jeu marche sur n'importe quel
+ordinateur, même sans internet : il suffit d'ouvrir `index.html`.
 
 ## Défis
 
