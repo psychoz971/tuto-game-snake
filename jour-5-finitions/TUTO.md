@@ -9,9 +9,10 @@ Tu repars de ton fichier `jeu.js` d'hier. Si tu ne l'as plus, copie les fichiers
 
 ## Le matin : habiller ton jeu
 
-### Étape 1 : copier les images
+### Étape 1 : découvrir les images
 
-Le dossier `assets` de ce dépôt contient les images du jeu, dessinées en pixel art :
+Hier, en installant ta police, tu as copié le dossier `assets` dans ton dossier `mon-jeu`. Il contient
+aussi les images du jeu, dessinées en pixel art :
 
 | Fichier | Ce qu'il représente |
 | --- | --- |
@@ -20,11 +21,13 @@ Le dossier `assets` de ce dépôt contient les images du jeu, dessinées en pixe
 | `corps.png` | Un morceau du corps du serpent |
 | `tete-haut.png`, `tete-bas.png`, `tete-gauche.png`, `tete-droite.png` | La tête, tournée dans les quatre directions |
 
-Copie le dossier `assets` en entier dans ton dossier `mon-jeu`. Ton dossier ressemble alors à ceci :
+Vérifie que ton dossier ressemble à ceci. S'il te manque le dossier `assets`, copie-le depuis ce
+dépôt.
 
 ```
 mon-jeu/
 ├── assets/
+│   ├── polices/
 │   ├── corps.png
 │   ├── herbe.png
 │   └── ...
@@ -218,6 +221,6 @@ Pour le défi 2, tu n'as besoin d'aucun fichier de son : le navigateur sait fabr
 
 ## La correction
 
-Le dossier `correction` contient le jeu final, avec sa propre copie des images. Le dossier `defis`
+Le dossier `correction` contient le jeu final, avec sa propre copie des images et de la police. Le dossier `defis`
 contient la solution du défi 2, et les lignes ajoutées y sont signalées par un commentaire `DÉFI`. Le
 défi 1 n'a pas de solution unique : c'est ton dessin.

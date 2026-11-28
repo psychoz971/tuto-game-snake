@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Les polices elles-mêmes sont sous licence SIL OFL 1.1 : voir les fichiers *-OFL.txt -->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Choisir ma police</title>
+  <style>
+    @font-face { font-family: "Press Start 2P"; src: url("press-start-2p.ttf"); }
+    @font-face { font-family: "VT323"; src: url("vt323.ttf"); }
+    @font-face { font-family: "Pixelify Sans"; src: url("pixelify-sans.ttf"); }
+    @font-face { font-family: "Orbitron"; src: url("orbitron.ttf"); }
+    @font-face { font-family: "Bungee"; src: url("bungee.ttf"); }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1e1e2e;
+      color: white;
+      max-width: 760px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    input {
+      font-size: 18px;
+      padding: 6px 10px;
+      width: 260px;
+    }
+
+    .police {
+      border: 2px solid #7fdbff;
+      border-radius: 8px;
+      margin: 16px 0;
+      padding: 12px 16px;
+    }
+
+    .nom {
+      color: #7fdbff;
+      font-size: 14px;
+    }
+
+    .titre {
+      font-size: 32px;
+      margin: 8px 0;
+    }
+
+    .message {
+      font-size: 20px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Choisir ma police</h1>
+  <p>
+    Écris le titre de ton jeu : il s'affiche dans les cinq polices.
+    Le nom à recopier dans ton CSS est écrit en bleu au-dessus de chaque exemple.
+  </p>
+  <input id="texte" value="Le Snake de Léa">
+
+  <div class="police" style="font-family: 'Press Start 2P'">
+    <div class="nom">font-family: "Press Start 2P" · fichier press-start-2p.ttf</div>
+    <p class="titre">Le Snake de Léa</p>
+    <p class="message">Perdu ! Gagné ! Score : 12</p>
+  </div>
+
+  <div class="police" style="font-family: 'VT323'">
+    <div class="nom">font-family: "VT323" · fichier vt323.ttf</div>
+    <p class="titre">Le Snake de Léa</p>
+    <p class="message">Perdu ! Gagné ! Score : 12</p>
+  </div>
+
+  <div class="police" style="font-family: 'Pixelify Sans'">
+    <div class="nom">font-family: "Pixelify Sans" · fichier pixelify-sans.ttf</div>
+    <p class="titre">Le Snake de Léa</p>
+    <p class="message">Perdu ! Gagné ! Score : 12</p>
+  </div>
+
+  <div class="police" style="font-family: 'Orbitron'">
+    <div class="nom">font-family: "Orbitron" · fichier orbitron.ttf</div>
+    <p class="titre">Le Snake de Léa</p>
+    <p class="message">Perdu ! Gagné ! Score : 12</p>
+  </div>
+
+  <div class="police" style="font-family: 'Bungee'">
+    <div class="nom">font-family: "Bungee" · fichier bungee.ttf · uniquement des majuscules</div>
+    <p class="titre">Le Snake de Léa</p>
+    <p class="message">Perdu ! Gagné ! Score : 12</p>
+  </div>
+
+  <script>
+    // Recopie le texte tapé dans tous les exemples de titre
+    const champ = document.getElementById("texte");
+    champ.addEventListener("input", function () {
+      for (const titre of document.querySelectorAll(".titre")) {
+        titre.textContent = champ.value;
+      }
+    });
+  </script>
+</body>
+</html>

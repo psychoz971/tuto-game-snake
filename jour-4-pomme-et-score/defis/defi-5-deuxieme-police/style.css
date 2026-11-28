@@ -1,0 +1,42 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+@font-face {
+  font-family: "Bungee";
+  src: url("assets/polices/bungee.ttf");
+}
+
+/* DÉFI 5 : une deuxième police, chargée de la même façon */
+@font-face {
+  font-family: "VT323";
+  src: url("assets/polices/vt323.ttf");
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #1e1e2e;
+  color: white;
+  text-align: center;
+}
+
+h1 {
+  font-family: "Bungee", sans-serif;
+  color: #7fdbff;
+}
+
+canvas {
+  background-color: black;
+  border: 4px solid #7fdbff;
+  border-radius: 8px;
+}
+
+section {
+  max-width: 400px;
+  margin: 20px auto;
+}
+
+/* DÉFI 5 : le score s'affiche en gros, dans la police VT323 */
+#score {
+  font-family: "VT323", monospace;
+  font-size: 32px;
+  color: #ffd23f;
+}

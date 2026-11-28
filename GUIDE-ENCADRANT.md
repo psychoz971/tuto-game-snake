@@ -15,6 +15,7 @@ Préparez le poste de l'élève la veille, pour que la première matinée soit c
    le navigateur affiche bien le jeu.
 
 Aucune connexion internet n'est nécessaire pendant la semaine, sauf pour le défi Piskel du jour 5.
+Les polices du jour 4 sont fournies dans le dossier `assets/polices`.
 
 ## Conseils pour toute la semaine
 
@@ -91,10 +92,24 @@ il mange : on ajoute la tête, mais on ne retire pas la queue.
 La fonction `collision` introduit `return`. Montrez qu'une fonction peut répondre vrai ou faux, et
 qu'elle s'arrête dès qu'elle répond.
 
+L'étape 3 fait découvrir les polices web. C'est l'occasion de parler de lisibilité : laissez l'élève
+essayer Press Start 2P sur tout le texte de la page, il constatera vite que ce n'est pas lisible.
+Parlez aussi des droits : une police est une création protégée, et les cinq polices proposées sont
+sous licence OFL, qui autorise à les redistribuer avec le jeu.
+
+Le texte dessiné dans le canvas ne suit pas le CSS : `ctx.font` doit nommer la police. Le navigateur
+ne charge une police que lorsqu'un élément de la page s'en sert. Si l'élève utilise dans le canvas une
+police qui n'apparaît nulle part dans la page, le premier texte dessiné retombe sur la police par
+défaut. Le tuto évite ce piège en utilisant la même police pour le titre `h1` et pour « Perdu ! ». Pour
+la même raison, le message de l'écran d'accueil du jour 5 reste en `sans-serif` : il est dessiné dès
+l'ouverture de la page, avant que la police ait fini de charger.
+
 | Erreur fréquente | Ce qui se passe | Correction |
 | --- | --- | --- |
 | Test de collision placé après `unshift` | Le serpent perd au premier tour | Tester avant d'ajouter la tête |
 | `return` oublié après `finDePartie()` | « Perdu ! » est effacé aussitôt par le dessin du serpent | Ajouter `return` |
+| Chemin de police mal écrit dans `@font-face` | Le titre reste en Arial, sans erreur | Vérifier `assets/polices/` et le nom du fichier |
+| Nom de police différent entre `@font-face` et `font-family` | Même effet | Recopier le nom à l'identique |
 
 ### Jour 5 : finitions, démo et rapport
 
@@ -116,7 +131,7 @@ ajoutées y sont signalées par un commentaire `DÉFI`.
 | 2 | Couleur au rebond, grossir, deuxième carré | `jour-2-un-carre-qui-bouge/defis/` |
 | 3 | Tête colorée, serpent plus long, traverser les murs | `jour-3-le-serpent/defis/` |
 | 3 | Le bug du demi-tour | Ci-dessous |
-| 4 | Pomme hors du serpent, accélérer, rejouer, murs | `jour-4-pomme-et-score/defis/` |
+| 4 | Pomme hors du serpent, accélérer, rejouer, murs, deuxième police | `jour-4-pomme-et-score/defis/` |
 | 5 | Les sons | `jour-5-finitions/defis/defi-2-sons/` |
 | 5 | Le sprite dessiné avec Piskel | Ci-dessous |
 

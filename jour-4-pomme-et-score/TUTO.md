@@ -116,10 +116,83 @@ déplacer un serpent qui vient de perdre.
 rangé la boucle dans une variable au jour 3. `fillText` écrit un texte dans la zone de jeu, et
 `textAlign = "center"` le centre sur le point donné.
 
+## Étape 3 : une police de jeu vidéo
+
+Ton jeu fonctionne, mais son titre et son message « Perdu ! » utilisent encore les polices de
+caractères ordinaires de l'ordinateur. Une police, qu'on appelle aussi une fonte, donne une grande
+partie de son ambiance à un jeu. Tu vas en choisir une et l'embarquer dans ta page.
+
+Commence par copier le dossier `assets` de ce dépôt en entier dans ton dossier `mon-jeu`. Il contient
+les polices dans `assets/polices`, et les images dont tu te serviras demain.
+
+Ouvre ensuite le fichier `assets/polices/apercu.html` dans le navigateur. Il montre cinq polices de
+style jeu vidéo. Tape le titre de ton jeu dans la case : il s'affiche dans chacune d'elles.
+
+| Police | Son style |
+| --- | --- |
+| Press Start 2P | Les bornes d'arcade des années 80, très marquée |
+| VT323 | Un vieux terminal d'ordinateur, fine |
+| Pixelify Sans | Du pixel art moderne, la plus facile à lire |
+| Orbitron | Un style futuriste, comme dans l'espace |
+| Bungee | Des capitales épaisses, idéales pour un titre ou « Perdu ! » |
+
+L'exemple ci-dessous utilise Bungee. Si tu en choisis une autre, remplace partout le nom de la police
+et celui de son fichier.
+
+En haut de `style.css`, ajoute :
+
+```css
+@font-face {
+  font-family: "Bungee";
+  src: url("assets/polices/bungee.ttf");
+}
+```
+
+Dans la règle `h1`, ajoute la ligne `font-family` :
+
+```css
+h1 {
+  font-family: "Bungee", sans-serif;
+  color: #7fdbff;
+}
+```
+
+Il reste le message de fin, que le programme écrit dans la zone de jeu. Dans la fonction
+`finDePartie` de `jeu.js`, remplace la ligne `ctx.font = "32px sans-serif";` par :
+
+```js
+  ctx.font = "32px Bungee, sans-serif";
+```
+
+Recharge la page. Le titre s'affiche dans ta nouvelle police, et le message de fin aussi quand tu
+perds.
+
+#### Ce qu'il faut comprendre
+
+La règle `@font-face` déclare une police : elle lui donne un nom avec `font-family` et indique où
+trouver son fichier avec `src`. Ensuite, n'importe quelle règle peut utiliser ce nom. Comme le fichier
+est rangé dans ton dossier, ta page n'a pas besoin d'internet pour l'afficher.
+
+Après le nom de la police, `sans-serif` est une police de secours. Si le fichier est introuvable, le
+navigateur prend une police ordinaire au lieu d'afficher n'importe quoi. Une faute dans le chemin du
+fichier ne provoque donc pas d'erreur : le titre reste simplement dans l'ancienne police.
+
+Le texte dessiné dans la zone de jeu ne suit pas le CSS. C'est pourquoi `ctx.font` doit nommer la
+police lui aussi. Le navigateur ne charge une police que lorsqu'une partie de la page s'en sert. Ici,
+le titre l'utilise dès l'ouverture, si bien qu'elle est prête quand « Perdu ! » s'affiche.
+
+Choisir une police, c'est aussi penser à la lecture. Une police très marquée convient à un titre ou à
+un score, mais un paragraphe entier écrit avec elle devient pénible à lire. C'est pour cela que le
+texte de ta page reste en Arial.
+
+Enfin, une police est une création, protégée comme un dessin ou une musique. Les cinq polices
+proposées sont sous licence OFL, qui autorise à les utiliser et à les partager avec ton jeu. Chacune
+est accompagnée de son fichier de licence, qui doit rester à côté d'elle.
+
 ## Sauvegarder ta journée
 
 Ton Snake est jouable. Copie ton dossier `mon-jeu` et nomme la copie `mon-jeu-jour4`. Demain matin,
-tu l'habilleras avec de vraies images.
+tu l'habilleras avec les images du dossier `assets`.
 
 ## Défis
 
@@ -128,9 +201,11 @@ tu l'habilleras avec de vraies images.
    puis arrête la boucle avec `clearInterval` et relance-la avec un `setInterval` plus rapide.
 3. Permets de rejouer avec la touche Espace au lieu de recharger la page.
 4. Pour les experts : ajoute des murs au milieu du terrain, décrits par un tableau de cases.
+5. Utilise une deuxième police pour afficher le score en grand.
 
 ## La correction
 
-Le dossier `correction` contient le programme tel qu'il doit être à la fin de la journée. Le dossier
-`defis` contient une solution pour chaque défi, et les lignes ajoutées y sont signalées par un
-commentaire `DÉFI`.
+Le dossier `correction` contient le programme tel qu'il doit être à la fin de la journée. Il
+n'embarque que la police dont il se sert, dans son propre dossier `assets`. Le dossier `defis`
+contient une solution pour chaque défi, et les lignes ajoutées y sont signalées par un commentaire
+`DÉFI`.

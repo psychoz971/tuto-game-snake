@@ -18,7 +18,7 @@ Chaque dossier correspond à une journée. Ouvre le `TUTO.md` du jour et suis-le
 | 1 | [jour-1-ma-page](jour-1-ma-page/TUTO.md) | Ta page web, avec l'emplacement du jeu | HTML et CSS |
 | 2 | [jour-2-un-carre-qui-bouge](jour-2-un-carre-qui-bouge/TUTO.md) | Un carré qui se déplace et rebondit | Variables, fonctions, boucle de jeu, clavier |
 | 3 | [jour-3-le-serpent](jour-3-le-serpent/TUTO.md) | Un serpent qui avance sur une grille | Tableaux, objets, boucle `for` |
-| 4 | [jour-4-pomme-et-score](jour-4-pomme-et-score/TUTO.md) | La pomme, le score et la fin de partie | Hasard, conditions, collisions |
+| 4 | [jour-4-pomme-et-score](jour-4-pomme-et-score/TUTO.md) | La pomme, le score, la fin de partie et ta police | Hasard, collisions, polices web |
 | 5 | [jour-5-finitions](jour-5-finitions/TUTO.md) | Un jeu habillé d'images, ta démo, ton rapport | Images, écran d'accueil |
 
 ## Ce qu'il faut installer
@@ -47,11 +47,15 @@ navigateur par un double-clic.
 Tu travailles dans ton propre dossier `mon-jeu`, que tu crées au jour 1. Regarde la correction
 seulement après avoir cherché : c'est en cherchant tes erreurs que tu apprends le plus.
 
-## Les images
+## Les images et les polices
 
 Le dossier `assets` contient les images du jeu : le terrain en herbe, la pomme, le corps du serpent
 et sa tête dans les quatre directions. Elles ont été dessinées en pixel art spécialement pour ce stage,
 à la taille exacte d'une case du jeu. Tu les utilises au jour 5.
+
+Le dossier `assets/polices` contient cinq polices de style jeu vidéo : Press Start 2P, VT323,
+Pixelify Sans, Orbitron et Bungee. Tu en choisis une au jour 4, en comparant leur rendu dans la page
+`assets/polices/apercu.html`.
 
 ## L'encadrant
 
@@ -65,3 +69,7 @@ Copyright (C) 2026 Laurent Vergerolle.
 Ce dépôt est un logiciel libre, distribué sous la licence publique générale GNU, version 3 ou toute
 version ultérieure (GPL-3.0-or-later). Le texte complet est dans le fichier [LICENSE](LICENSE). Cette
 licence couvre le code, les tutos et les images.
+
+Les polices du dossier `assets/polices` ne sont pas des créations de ce dépôt. Elles appartiennent à
+leurs auteurs et sont distribuées sous la licence SIL Open Font License 1.1. Chaque police est
+accompagnée de son fichier de licence, par exemple `bungee-OFL.txt`.

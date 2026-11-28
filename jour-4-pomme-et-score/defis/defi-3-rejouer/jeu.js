@@ -54,7 +54,7 @@ function collision(tete) {
 function finDePartie() {
   clearInterval(boucle);
   ctx.fillStyle = "white";
-  ctx.font = "32px sans-serif";
+  ctx.font = "32px Bungee, sans-serif";
   ctx.textAlign = "center";
   ctx.fillText("Perdu !", canvas.width / 2, canvas.height / 2);
   // DÉFI 3 : on indique comment rejouer

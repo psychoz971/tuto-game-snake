@@ -1,5 +1,10 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 
+@font-face {
+  font-family: "Bungee";
+  src: url("assets/polices/bungee.ttf");
+}
+
 body {
   font-family: Arial, sans-serif;
   background-color: #1e1e2e;
@@ -8,6 +13,7 @@ body {
 }
 
 h1 {
+  font-family: "Bungee", sans-serif;
   color: #7fdbff;
 }
 

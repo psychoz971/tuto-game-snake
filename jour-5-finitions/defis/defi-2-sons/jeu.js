@@ -92,7 +92,7 @@ function finDePartie() {
   ctx.fillStyle = "rgba(0, 0, 0, 0.6)";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = "white";
-  ctx.font = "32px sans-serif";
+  ctx.font = "32px Bungee, sans-serif";
   ctx.textAlign = "center";
   ctx.fillText("Perdu !", canvas.width / 2, canvas.height / 2);
 }
